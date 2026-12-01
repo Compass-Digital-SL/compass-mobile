@@ -1,0 +1,79 @@
+:root {
+  /* ---- Brand palette ---- */
+  --midnight: #101827;
+  --graphite: #202b3b;
+  --electric-blue: #397bff;
+  --ice-blue: #b9d8ff;
+  --cloud: #f3f6fa;
+  --white: #ffffff;
+  --slate: #657286;
+  --line: #dce3ec;
+  --lime-signal: #c7f36b;
+
+  /* ---- Derived, accessibility-driven ---- */
+  --blue-action: #2f6beb; /* primary button fill: white text ≈ 4.7:1 */
+  --blue-action-hover: #2559cc;
+  --blue-ink: #2a5fd6; /* electric-blue text on light surfaces (AA) */
+  --ink: #101827; /* body text on light */
+  --ink-soft: #3a4658;
+  --on-dark: #ffffff;
+  --on-dark-muted: #a9b6c9; /* muted text on midnight/graphite (AA) */
+  --line-dark: rgba(185, 216, 255, 0.16);
+  --midnight-deep: #0a101c;
+  --cloud-deep: #e7edf5;
+  --error: #c2402b;
+  --error-on-dark: #ff9b88;
+
+  /* ---- Glow & shadow ---- */
+  --glow-blue: rgba(57, 123, 255, 0.35);
+  --glow-ice: rgba(185, 216, 255, 0.22);
+  --shadow-card: 0 1px 2px rgba(16, 24, 39, 0.06), 0 12px 32px -12px rgba(16, 24, 39, 0.18);
+  --shadow-lift: 0 2px 4px rgba(16, 24, 39, 0.08), 0 24px 48px -16px rgba(16, 24, 39, 0.28);
+  --shadow-cta: 0 10px 24px -10px rgba(47, 107, 235, 0.65);
+
+  /* ---- Type ---- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(2.75rem, 8vw, 7rem);
+  --fs-h2: clamp(2rem, 5vw, 4.5rem);
+  --fs-h3: clamp(1.25rem, 2.5vw, 1.75rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.72rem;
+  --lh-body: 1.65;
+  --lh-tight: 0.98;
+
+  /* ---- Layout ---- */
+  --container: 1320px;
+  --gutter: 18px;
+  --header-h: 76px;
+  --section-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ---- Shape ---- */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Focus ---- */
+  --focus-ring: 3px solid var(--electric-blue);
+  --focus-offset: 3px;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 360ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 32px;
+  }
+}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#101827" />
+    <title>Nova Mobile — Technology, in your orbit</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    />
+  </head>
+  <body>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <span class="preloader__word">NOVA</span>
+      <span class="preloader__line"><span></span></span>
+    </div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header is-top" id="site-header" data-theme="dark">
+      <div class="container site-header__inner">
+        <a class="logo" href="#top" aria-label="Nova Mobile, back to top">
+          <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <circle cx="16" cy="16" r="6" fill="currentColor" />
+            <ellipse cx="16" cy="16" rx="14" ry="6.5" fill="none" stroke="currentColor" stroke-width="1.4" transform="rotate(-24 16 16)" />
+            <circle cx="28.2" cy="10.6" r="2" class="logo__signal" />
+          </svg>
+          <span class="logo__word">NOVA</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="site-nav__list" role="list">
+            <li><a class="site-nav__link" href="#finder" data-nav-link>Discover</a></li>
+            <li><a class="site-nav__link" href="#categories" data-nav-link>Categories</a></li>
+            <li><a class="site-nav__link" href="#products" data-nav-link>Devices</a></li>
+            <li><a class="site-nav__link" href="#story" data-nav-link>Why Nova</a></li>
+            <li><a class="site-nav__link" href="#reviews" data-nav-link>Reviews</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <a class="btn btn--primary btn--sm site-header__cta" href="#finder">Find your fit</a>
+          <button
+            class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+          >
+            <span class="menu-toggle__label visually-hidden">Open menu</span>
+            <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu on-dark" id="mobile-menu" hidden>
+      <div class="mobile-menu__inner container">
+        <nav aria-label="Mobile">
+          <ul class="mobile-menu__list" role="list">
+            <li><a class="mobile-menu__link" href="#finder" data-nav-link><span class="mobile-menu__num">01</span>Discover</a></li>
+            <li><a class="mobile-menu__link" href="#categories" data-nav-link><span class="mobile-menu__num">02</span>Categories</a></li>
+            <li><a class="mobile-menu__link" href="#products" data-nav-link><span class="mobile-menu__num">03</span>Devices</a></li>
+            <li><a class="mobile-menu__link" href="#story" data-nav-link><span class="mobile-menu__num">04</span>Why Nova</a></li>
+            <li><a class="mobile-menu__link" href="#reviews" data-nav-link><span class="mobile-menu__num">05</span>Reviews</a></li>
+          </ul>
+        </nav>
+        <div class="mobile-menu__footer">
+          <a class="btn btn--primary mobile-menu__cta" href="#finder">Find your fit <span class="btn__arrow" aria-hidden="true">→</span></a>
+          <p class="mobile-menu__note">Nova Mobile is a fictional portfolio concept by Compass Digital.</p>
+        </div>
+      </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <span id="top"></span>
+
+      <section id="hero" class="hero on-dark" data-header-theme="dark" aria-labelledby="hero-title-0"></section>
+      <section id="finder" class="section finder-section" aria-label="Find your next device"></section>
+      <section id="categories" class="section cats-section" aria-label="Categories"></section>
+      <section id="story" class="section story-section on-dark" data-header-theme="dark" aria-label="Why Nova"></section>
+      <section id="products" class="section products-section" aria-label="The collection"></section>
+      <section id="showcase" class="section showcase-section" aria-label="Product showcase"></section>
+      <section id="gallery" class="section gallery-section" aria-label="Gallery"></section>
+      <section id="reviews" class="section reviews-section" aria-label="Sample feedback"></section>
+      <section id="cta" class="section cta-section" aria-label="Get started"></section>
+    </main>
+
+    <footer class="site-footer on-dark" id="site-footer" data-header-theme="dark"></footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
