@@ -59,4 +59,13 @@ export function scrollToTarget(target, { offset = getScrollPadding() } = {}) {
   window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
+/** Scrolls to an absolute page position (used by pinned-section controls). */
+export function scrollToY(y) {
+  if (lenis) {
+    lenis.scrollTo(y, { force: true })
+    return
+  }
+  window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+}
+
 export { gsap, ScrollTrigger }

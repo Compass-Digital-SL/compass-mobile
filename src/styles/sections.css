@@ -326,10 +326,6 @@ html.is-scroll-locked body {
   border-color: var(--line-dark);
 }
 
-#hero.section-stub {
-  min-height: 72svh;
-}
-
 .section-stub::before {
   content: attr(data-stub) ' — coming in a later stage';
   font-size: var(--fs-eyebrow);
@@ -705,5 +701,628 @@ html.is-scroll-locked body {
     display: flex;
     flex-direction: column;
     justify-content: center;
+  }
+}
+
+/* ======================================================================
+   Preloader
+   ====================================================================== */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.1rem;
+  background: var(--midnight);
+  color: var(--on-dark);
+  /* Failsafe: never cover the page for long, even if JavaScript stalls. */
+  animation: preloader-failsafe 0.4s ease-out 2.6s forwards;
+}
+
+.preloader__word {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  padding-left: 0.42em;
+}
+
+.preloader__line {
+  display: block;
+  width: 140px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(185, 216, 255, 0.18);
+  overflow: hidden;
+}
+
+.preloader__line span {
+  display: block;
+  height: 100%;
+  background: var(--electric-blue);
+  transform-origin: left center;
+  animation: preloader-progress 1.6s var(--ease-out) forwards;
+}
+
+@keyframes preloader-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes preloader-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   Hero — base (stacked: mobile and reduced motion)
+   ====================================================================== */
+.hero {
+  position: relative;
+  background: var(--midnight);
+  padding-bottom: var(--section-y);
+}
+
+.hero__stage {
+  position: relative;
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 70svh;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 70% 30%, var(--glow-blue), transparent 70%),
+    radial-gradient(40% 40% at 10% 60%, var(--glow-ice), transparent 70%);
+  opacity: 0.6;
+}
+
+.hero__sequence,
+.hero__bar {
+  display: none;
+}
+
+.hero__chapters {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+}
+
+/* Visual + designed fallback scene */
+.hero-visual {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(55% 55% at 55% 45%, rgba(57, 123, 255, 0.28), transparent 72%),
+    var(--midnight-deep);
+}
+
+.hero-visual__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Midnight/blue grade over real photography */
+.hero-visual.is-loaded::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(16, 24, 39, 0.1), rgba(16, 24, 39, 0.55)),
+    radial-gradient(60% 60% at 60% 40%, rgba(57, 123, 255, 0.18), transparent 70%);
+  mix-blend-mode: multiply;
+}
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.hero-scene__art {
+  width: min(92%, 640px);
+  height: 92%;
+  overflow: visible;
+}
+
+.hero-scene__num {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--header-h) + 0.5rem);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 14vw, 11rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(185, 216, 255, 0.22);
+  pointer-events: none;
+}
+
+.hero-scene__label {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 1rem;
+  max-width: calc(100% - var(--gutter) * 2);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-pill);
+  background: rgba(16, 24, 39, 0.72);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--on-dark-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Copy */
+.hero-chapter__meta {
+  margin-bottom: 0.9rem;
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--on-dark-muted);
+}
+
+.hero-chapter.is-first .hero-chapter__meta {
+  display: none;
+}
+
+.hero-chapter__title {
+  margin-top: 1rem;
+  font-size: clamp(1.75rem, 6.5vw, 2.75rem);
+  line-height: 1.02;
+}
+
+.hero-chapter.is-first .hero-chapter__title {
+  font-size: var(--fs-h1);
+  line-height: var(--lh-tight);
+}
+
+.hero-chapter__body {
+  margin-top: 1rem;
+  max-width: 32rem;
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--on-dark-muted);
+}
+
+.hero-word {
+  display: inline-block;
+}
+
+.hero-em {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+}
+
+.hero-em--tint {
+  color: var(--ice-blue);
+}
+
+.hero-em__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.02em;
+  height: 0.07em;
+  border-radius: 0.07em;
+  background: var(--electric-blue);
+  transform-origin: left center;
+}
+
+.hero-em--tint .hero-em__line {
+  display: none;
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+/* Stage 1 on mobile: dominant full-bleed visual, copy in a dark gradient panel */
+.hero-chapter.is-first .hero-chapter__visual {
+  height: max(300px, 50svh);
+}
+
+.hero-chapter.is-first .hero-chapter__copy {
+  position: relative;
+  z-index: 1;
+  margin-top: -2.5rem;
+  padding: 1.5rem var(--gutter) 2rem;
+  background: linear-gradient(180deg, rgba(16, 24, 39, 0), var(--midnight) 2.5rem);
+}
+
+.hero-chapter.is-first .hero-chapter__title {
+  margin-top: 0.75rem;
+}
+
+.hero-chapter.is-first .hero-scene__label {
+  bottom: 3rem;
+}
+
+@media (max-width: 899px) {
+  .hero-chapter.is-first .hero-scene__art {
+    width: min(100%, 520px);
+    height: 100%;
+    margin-top: calc(var(--header-h) * 0.5);
+  }
+}
+
+/* Stages 2–6: stacked chapter cards */
+.hero-chapter:not(.is-first) {
+  margin-inline: var(--gutter);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-lg);
+  background: var(--graphite);
+  overflow: hidden;
+}
+
+.hero-chapter:not(.is-first) .hero-chapter__visual {
+  aspect-ratio: 4 / 3;
+}
+
+.hero-chapter:not(.is-first) .hero-scene__num {
+  top: 0.75rem;
+  left: 1rem;
+  font-size: 4.5rem;
+}
+
+.hero-chapter:not(.is-first) .hero-chapter__copy {
+  padding: 1.5rem 1.4rem 1.75rem;
+}
+
+@media (max-width: 599px) {
+  .hero__ctas .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 600px) {
+  .hero-chapter:not(.is-first) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+
+  .hero-chapter:not(.is-first) .hero-chapter__visual {
+    height: 100%;
+    min-height: 280px;
+    aspect-ratio: auto;
+  }
+
+  .hero-chapter:not(.is-first) .hero-chapter__copy {
+    padding: 2rem;
+  }
+}
+
+/* Reduced motion on wide screens: same content, two-column composition */
+@media (min-width: 900px) {
+  .hero__chapters {
+    gap: 1.5rem;
+  }
+
+  .hero-chapter.is-first {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    min-height: 100svh;
+    padding-inline: var(--gutter);
+  }
+
+  .hero-chapter.is-first .hero-chapter__copy {
+    order: -1;
+    margin: 0;
+    padding: calc(var(--header-h) + 2rem) 0 2rem;
+    background: none;
+  }
+
+  .hero-chapter.is-first .hero-chapter__visual {
+    height: min(80svh, 720px);
+    border-radius: var(--radius-lg);
+  }
+
+  .hero-chapter.is-first .hero-chapter__title {
+    font-size: min(var(--fs-h1), 5.5vw);
+  }
+
+  .hero-chapter.is-first .hero-scene__label {
+    bottom: 1rem;
+  }
+
+  .hero-chapter:not(.is-first) {
+    width: min(100% - var(--gutter) * 2, var(--container));
+    margin-inline: auto;
+  }
+}
+
+/* ======================================================================
+   Hero — immersive (desktop with motion): one pinned stage
+   Must match IMMERSIVE in src/js/hero.js
+   ====================================================================== */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    background: var(--midnight);
+  }
+
+  .hero__stage {
+    position: absolute;
+    inset: 12px;
+    border-radius: 32px;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+      radial-gradient(45% 60% at 68% 50%, rgba(57, 123, 255, 0.22), transparent 70%),
+      radial-gradient(30% 40% at 12% 85%, rgba(185, 216, 255, 0.07), transparent 70%),
+      var(--midnight-deep);
+    box-shadow: inset 0 0 0 1px var(--line-dark);
+  }
+
+  .hero__glow {
+    inset: 0;
+    height: auto;
+    opacity: 0.5;
+    background:
+      radial-gradient(35% 45% at 70% 48%, rgba(57, 123, 255, 0.35), transparent 70%);
+  }
+
+  .hero__chapters {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .hero-chapter,
+  .hero-chapter.is-first,
+  .hero-chapter:not(.is-first) {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .hero-chapter .hero-chapter__visual,
+  .hero-chapter.is-first .hero-chapter__visual,
+  .hero-chapter:not(.is-first) .hero-chapter__visual {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 62%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .hero-scene__art {
+    width: min(88%, 82vh, 760px);
+    height: 86%;
+  }
+
+  .hero-chapter .hero-scene__num,
+  .hero-chapter:not(.is-first) .hero-scene__num {
+    top: calc(var(--header-h) + 0.5rem);
+    left: auto;
+    right: clamp(2rem, 4vw, 4rem);
+    font-size: clamp(6rem, 11vw, 11rem);
+  }
+
+  .hero-chapter .hero-scene__label,
+  .hero-chapter.is-first .hero-scene__label {
+    right: clamp(2rem, 4vw, 4rem);
+    bottom: 6.25rem;
+  }
+
+  .hero-chapter .hero-chapter__copy,
+  .hero-chapter.is-first .hero-chapter__copy,
+  .hero-chapter:not(.is-first) .hero-chapter__copy {
+    position: absolute;
+    left: clamp(2rem, 4.5vw, 5rem);
+    bottom: calc(6.5rem + 52px + 1.75rem);
+    width: 40%;
+    max-width: 620px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    order: 0;
+  }
+
+  .hero-chapter__meta {
+    display: none;
+  }
+
+  .hero-chapter__title,
+  .hero-chapter.is-first .hero-chapter__title {
+    font-size: min(5vw, 8.4vh, 5.5rem);
+    line-height: var(--lh-tight);
+  }
+
+  .hero__ctas {
+    position: absolute;
+    top: calc(100% + 1.75rem);
+    left: 0;
+    margin: 0;
+    flex-wrap: nowrap;
+    pointer-events: auto;
+  }
+
+  /* Progress bar */
+  .hero__bar {
+    position: absolute;
+    z-index: 5;
+    left: clamp(2rem, 4.5vw, 5rem);
+    right: clamp(2rem, 4vw, 4rem);
+    bottom: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .hero__counter {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--on-dark-muted);
+  }
+
+  .hero__counter-current {
+    color: var(--white);
+  }
+
+  .hero__counter-sep {
+    opacity: 0.5;
+  }
+
+  .hero__progress {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .hero__seg {
+    display: flex;
+    align-items: center;
+    width: 52px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .hero__seg-track {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(185, 216, 255, 0.22);
+    overflow: hidden;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .hero__seg:hover .hero__seg-track {
+    background: rgba(185, 216, 255, 0.45);
+  }
+
+  .hero__seg-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--electric-blue);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  .hero__seg[aria-current] .hero__seg-track {
+    height: 3px;
+  }
+
+  .hero__progress li:first-child .hero__seg-fill {
+    transform: scaleX(0.08);
+  }
+
+  .hero__cue {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+    font-size: var(--fs-eyebrow);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--on-dark-muted);
+    transition: opacity var(--dur-med) var(--ease-out);
+  }
+
+  .hero__cue.is-hidden {
+    opacity: 0;
+  }
+
+  .hero__cue-line {
+    width: 32px;
+    height: 1px;
+    background: var(--ice-blue);
+    transform-origin: left center;
+    animation: hero-cue 2.2s var(--ease-out) infinite;
+  }
+
+  @keyframes hero-cue {
+    0% {
+      transform: scaleX(0);
+      opacity: 1;
+    }
+    60% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scaleX(1);
+      opacity: 0;
+    }
+  }
+
+  /* Optional canvas sequence */
+  .hero.is-sequence .hero__sequence {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 62%;
+  }
+
+  .hero.is-sequence .hero-chapter__visual {
+    visibility: hidden;
+  }
+
+  .hero__canvas {
+    width: 100%;
+    height: 100%;
   }
 }

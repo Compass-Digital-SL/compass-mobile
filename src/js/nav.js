@@ -50,7 +50,8 @@ export function initNav() {
   // its bottom edge (anchors land there), not the strip behind it.
   function sectionUnderHeader() {
     const probe = getHeaderOffset() + 16
-    return [...document.querySelectorAll('main > section, footer')].find((s) => {
+    // `main section` (not `main > section`): pinned sections sit inside a pin-spacer.
+    return [...document.querySelectorAll('main section, footer')].find((s) => {
       const r = s.getBoundingClientRect()
       return r.height > 0 && r.top <= probe && r.bottom > probe
     })

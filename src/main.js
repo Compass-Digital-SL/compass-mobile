@@ -9,8 +9,10 @@ import { initReveals } from './js/reveal.js'
 import { initPlaceholders } from './js/placeholders.js'
 import { initNav } from './js/nav.js'
 import { initFinder } from './js/finder.js'
+import { initHero } from './js/hero.js'
 
 // Render sections first so placeholders and reveals see their markup.
+initHero()
 initFinder()
 
 initPlaceholders()

@@ -165,6 +165,23 @@ footer
 - **Scroll offset:** anchors rely on CSS `scroll-padding-top` (header + 12px). Lenis honours it, so `scrollToTarget()` must not add the header offset again.
 - **Mobile menu:** it is a sibling of the header, because the header's `backdrop-filter` would trap a fixed child. The toggle doubles as the close button.
 
+## Hero decisions (Task 3)
+
+- **Two layouts from one markup:** `src/js/hero.js` renders six `.hero-chapter` articles.
+  - **Immersive** (`IMMERSIVE` = `(min-width: 900px) and (prefers-reduced-motion: no-preference)`, mirrored in `sections.css`): the chapters stack absolutely inside one inset midnight stage, pinned with `scrub: 0.6` and `anticipatePin: 1` over 4.5 viewport heights.
+  - **Stacked** (mobile, or reduced motion at any width): stage 1 shows a full-bleed visual with a gradient copy panel, then stages 2–6 follow as chapter cards. No pinning.
+- **Headings:** stage 1 is the page's only `h1`; stages 2–6 are `h2`.
+- **Buttons:** the call-to-action buttons live in chapter 1 but stay visible through all stages, outside the fading text.
+- **Visuals:** every stage visual renders the designed SVG scene underneath the `<img>`.
+  - If the image loads, it covers the scene and gets a midnight/blue grade.
+  - If it fails, the `<img>` is removed and the scene becomes the labelled `role="img"`.
+- **Emphasis:** a blue marker line on stages 1, 3, 4 and 6; an ice-blue tint on stages 2 and 5. I used a colour shift rather than italic because Space Grotesk has no true italic.
+- **Progress controls:** segments are buttons with `aria-current="step"`, and clicking one scrolls to that stage's settled point through `scrollToY()`.
+- **Preloader:** hides when stage 1 is ready, or after 2 seconds at most. A CSS failsafe also fades it out at 2.6 seconds.
+- **Sequence mode:** `HERO_MODE: "sequence"` is desktop only (`src/js/hero-sequence.js`). It falls back to stills if frame 1 fails or under 10% of frames load.
+- **Mobile resize setting:** `ScrollTrigger.config({ ignoreMobileResize: true })` is intentionally not set, because nothing pins on mobile.
+- **Header theme:** found through `main section`, because a pinned section sits inside a `.pin-spacer`.
+
 ## Files
 
 ```
@@ -175,6 +192,10 @@ src/data/*.js             hero stages, products, categories, reviews (sample con
 src/js/smooth-scroll.js   Lenis + GSAP ticker; scrollToTarget()
 src/js/reveal.js          data-reveal utilities
 src/js/placeholders.js    designed fallbacks for missing images
+src/js/nav.js             header, anchors, mobile menu
+src/js/finder.js          device finder (demo)
+src/js/hero.js            six-stage hero (immersive + stacked)
+src/js/hero-sequence.js   optional canvas frame sequence
 src/styles/tokens.css     design tokens
 src/styles/base.css       reset, typography, links, selection, skip link, focus
 src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders

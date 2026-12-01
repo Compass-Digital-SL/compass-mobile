@@ -19,8 +19,8 @@ The creative direction, **Technology, in your orbit**, uses orbital lines and sc
 The page is being built in stages:
 
 1. Foundation and brand system ✅
-2. Navigation and device finder ✅ *(current)*
-3. Hero scrollytelling
+2. Navigation and device finder ✅
+3. Hero scrollytelling ✅ *(current)*
 4. Categories and brand story
 5. Product collection
 6. Signature product showcase
@@ -40,6 +40,20 @@ Sections not built yet appear as clearly labelled placeholder bands, so anchor l
 - Below 900px: a menu button opens a full-height midnight panel with large links and a "Find your fit" call to action.
   - It closes on Escape, on choosing a link, or on the button, which turns into a close (✕) button.
   - It sets `aria-expanded` and `aria-controls`, keeps keyboard focus inside the panel, returns focus to the button on close, and locks background scrolling while open.
+
+**Hero scrollytelling** (`src/js/hero.js`, `#hero`)
+- A six-stage story, "Technology, in your orbit", with its copy in `src/data/hero-stages.js`.
+- **Desktop (900px and wider):**
+  - One pinned, inset midnight stage: copy on the left (about 40%), a large device visual on the right (about 60%).
+  - Scrolling crossfades the visuals and swaps the text with a word stagger and an animated blue marker.
+  - A stage counter, six clickable progress segments (keyboard accessible) and a scroll cue that fades after stage 1.
+- **Mobile:** stage 1 shows a dominant full-bleed visual with a dark gradient copy panel, then stages 2–6 follow as stacked chapter cards. Nothing pins, so touch scrolling stays natural.
+- **Reduced motion:** the stacked layout at every width, with all content visible and no animation.
+- **Visual modes** (`HERO_MODE` in `src/config.js`):
+  - `"stills"` (default) uses `public/assets/hero/stage-1.jpg` … `stage-6.jpg`.
+  - `"sequence"` (desktop) draws `public/assets/hero/frames/frame_0001.webp` onwards on a canvas.
+- **Missing images:** any missing hero image shows a designed scene instead: orbit rings, an oversized device drawing for that stage, the stage number and a label. If the frame sequence is missing, it falls back to stills.
+- A small NOVA preloader appears with a thin blue progress line. It hides as soon as the first visual is ready, or after 2 seconds at most. The stage 1 intro then plays without needing a scroll.
 
 **Device finder** (`src/js/finder.js`, `#finder`)
 - Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
@@ -127,12 +141,12 @@ compass-mobile/
 ├── public/
 │   ├── favicon.svg
 │   └── assets/
-│       ├── hero/          final hero images (optional)
+│       ├── hero/          final hero images: stage-1.jpg … stage-6.jpg, optional frames/ (all optional)
 │       ├── products/      final product and category images (optional)
 │       └── gallery/       final gallery images (optional)
 ├── src/
 │   ├── data/
-│   │   ├── hero-stages.js   six hero stages (copy, image paths, alt text)
+│   │   ├── hero-stages.js   six hero stages (copy, image paths, alt text, device type)
 │   │   ├── products.js      six sample products, finder preferences, filter categories
 │   │   ├── categories.js    four shop categories
 │   │   └── reviews.js       three clearly labelled sample feedback entries
@@ -141,6 +155,8 @@ compass-mobile/
 │   │   ├── reveal.js        [data-reveal] / [data-reveal-group] utilities
 │   │   ├── placeholders.js  designed fallbacks for missing images
 │   │   ├── nav.js           header, anchor scrolling, mobile menu
+│   │   ├── hero.js          six-stage hero (pinned on desktop, stacked on mobile)
+│   │   ├── hero-sequence.js optional canvas frame sequence for the hero
 │   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
@@ -156,7 +172,7 @@ compass-mobile/
 └── README.md
 ```
 
-The remaining section modules (`hero.js`, `categories.js`, `products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
+The remaining section modules (`categories.js`, `products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 
