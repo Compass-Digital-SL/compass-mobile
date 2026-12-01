@@ -21,8 +21,8 @@ The page is being built in stages:
 1. Foundation and brand system ✅
 2. Navigation and device finder ✅
 3. Hero scrollytelling ✅
-4. Categories and brand story ✅ *(current)*
-5. Product collection
+4. Categories and brand story ✅
+5. Product collection ✅ *(current)*
 6. Signature product showcase
 7. Gallery, sample reviews, final CTA and footer
 8. Responsive QA and final polish
@@ -65,6 +65,16 @@ Sections not built yet appear as clearly labelled placeholder bands, so anchor l
 - Three principles: Clarity, Choice and Everyday use, each with its own small marker.
 - One call to action, "Find your fit", leading to the device finder.
 - A large editorial illustration of orbit lines with a phone, a tablet and a watch. Its layers drift with a subtle parallax on desktop only, turned off for reduced motion.
+
+**Product collection** (`src/js/products.js`, `#products`)
+- Six fictional sample devices with clearly labelled sample prices, plus a "Sample catalogue" notice.
+- **Filter chips** (All, Smartphones, Tablets, Wearables, Audio) filter the cards locally with a short transition. A live count announces the result.
+- **Swipeable rail:** a native scroll-snap rail with previous/next buttons and a progress bar.
+  - Keyboard: arrow keys, Home and End.
+  - Touch: swipe sideways without trapping vertical scrolling.
+  - Mouse: drag to scroll on desktop.
+- **Explore device** opens an accessible detail panel (a native modal dialog) with sample highlights and a price note. On mobile it's a bottom sheet. There's no cart, checkout or stock information.
+- The category tiles' "Browse …" links open the collection already filtered to that category.
 
 **Device finder** (`src/js/finder.js`, `#finder`)
 - Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
@@ -170,6 +180,7 @@ compass-mobile/
 │   │   ├── hero-sequence.js optional canvas frame sequence for the hero
 │   │   ├── categories.js    category tiles
 │   │   ├── story.js         Why Nova brand story
+│   │   ├── products.js      collection rail, filters, detail panel
 │   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
@@ -185,7 +196,7 @@ compass-mobile/
 └── README.md
 ```
 
-The remaining section modules (`products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
+The remaining section modules (`showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 

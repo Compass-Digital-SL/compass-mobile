@@ -199,6 +199,18 @@ footer
   - Three principles, each with its own inline-SVG marker.
   - The SVG composition has four depth layers. Parallax is ±40px × depth, desktop and motion only, created through `gsap.matchMedia()`.
 
+## Collection decisions (Task 5)
+
+- **Rail:** `src/js/products.js` renders a native scroll-snap rail. It is aligned with the container on the left and bleeds to the viewport edge on the right.
+  - Filter chips (`aria-pressed`) hide cards with `hidden`.
+  - Previous/next buttons and a progress thumb.
+  - The rail is a focusable region: the arrow keys, Home and End scroll it.
+  - Mouse drag works for mouse pointers only and suppresses the click that follows a drag.
+  - Category tile links (`data-filter`) preselect a filter.
+- **Detail panel:** a native `<dialog>` opened with `showModal()`. It pauses Lenis and locks the page while open, closes on Escape, backdrop click, ✕ or an in-page link, and returns focus to the button that opened it. On mobile it's a bottom sheet. There's no cart.
+- **Overflow rule:** any element inside a horizontal scroller that contains `position: absolute` descendants (including `.visually-hidden` text) must be `position: relative`. Otherwise those descendants escape the scroller, widen the page, and real phones zoom out. `.product-card` and `.products__rail` are positioned for this reason.
+  - Verify widths with real device emulation (`devices['iPhone 13']`), not only a narrow desktop viewport, because `body { overflow-x: clip }` hides the problem on desktop.
+
 ## Files
 
 ```
@@ -215,6 +227,7 @@ src/js/hero.js            six-stage hero (immersive + stacked)
 src/js/hero-sequence.js   optional canvas frame sequence
 src/js/categories.js      category tiles
 src/js/story.js           Why Nova brand story
+src/js/products.js        collection rail, filters, detail dialog
 src/styles/tokens.css     design tokens
 src/styles/base.css       reset, typography, links, selection, skip link, focus
 src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders

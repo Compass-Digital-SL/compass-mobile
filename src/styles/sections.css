@@ -1703,3 +1703,341 @@ html.is-scroll-locked body {
     max-width: 640px;
   }
 }
+
+/* ======================================================================
+   Product collection
+   ====================================================================== */
+.products-section {
+  background: var(--cloud);
+  overflow: hidden;
+}
+
+.products__title {
+  margin-top: 1.1rem;
+  max-width: 16ch;
+}
+
+.products__title em {
+  font-style: normal;
+  padding: 0 0.16em;
+  border-radius: 0.22em;
+  background: var(--ice-blue);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.products__notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-top: 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--slate);
+}
+
+.products__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 2rem;
+}
+
+.products__filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.products__count {
+  font-size: var(--fs-small);
+  color: var(--slate);
+}
+
+@media (max-width: 767px) {
+  .products__filters {
+    flex-wrap: nowrap;
+    width: calc(100% + var(--gutter) * 2);
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .products__filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .products__filters .chip {
+    flex: 0 0 auto;
+  }
+}
+
+/* Rail: aligned with the container on the left, bleeding to the viewport edge on the right */
+.products__rail {
+  --rail-start: max(var(--gutter), calc((100% - var(--container)) / 2));
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0.6rem var(--gutter) 1.6rem var(--rail-start);
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--rail-start);
+  scrollbar-width: none;
+}
+
+.products__rail::-webkit-scrollbar {
+  display: none;
+}
+
+.products__rail:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-md);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .products__rail {
+    cursor: grab;
+  }
+}
+
+.products__rail.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.products__rail.is-dragging .product-card {
+  transform: none;
+}
+
+.products__item {
+  flex: 0 0 min(80vw, 320px);
+  scroll-snap-align: start;
+}
+
+.products__item .product-card__media img {
+  -webkit-user-drag: none;
+}
+
+@media (min-width: 768px) {
+  .products__item {
+    flex-basis: 320px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .products__item {
+    flex-basis: clamp(340px, 26vw, 380px);
+  }
+}
+
+.products__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.products__progress {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.products__thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 30%;
+  border-radius: 2px;
+  background: var(--midnight);
+}
+
+.products__buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ---------- Product detail dialog ---------- */
+.product-dialog {
+  width: min(960px, 100% - var(--gutter) * 2);
+  max-width: none;
+  max-height: min(90svh, 760px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow-lift);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.product-dialog[open] {
+  animation: pd-in var(--dur-med) var(--ease-out);
+}
+
+/* ::backdrop does not inherit custom properties in every browser, so this
+   one surface uses the midnight value directly. */
+.product-dialog::backdrop {
+  background: rgba(16, 24, 39, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes pd-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pd__inner {
+  position: relative;
+  display: grid;
+}
+
+.pd__close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.pd__close:hover {
+  border-color: var(--ink);
+}
+
+.pd__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--midnight);
+}
+
+.pd__media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd__body {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: clamp(1.4rem, 1rem + 2vw, 2.5rem);
+}
+
+.pd__title {
+  margin-top: 0.25rem;
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.pd__tagline {
+  font-size: var(--fs-lead);
+  color: var(--ink-soft);
+}
+
+.pd__subhead {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.pd__features {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd__features li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+.pd__features li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--electric-blue);
+}
+
+.pd__price {
+  display: grid;
+  margin-top: 0.75rem;
+  line-height: 1.25;
+}
+
+.pd__note {
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--cloud);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.pd__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  /* Bottom sheet */
+  .product-dialog {
+    width: 100%;
+    max-height: 90svh;
+    margin: auto 0 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .pd__actions .btn {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .pd__inner {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .pd__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+}

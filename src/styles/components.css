@@ -482,3 +482,101 @@
 .ph-signal {
   fill: var(--lime-signal);
 }
+
+/* ---------- Product card additions (collection rail) ---------- */
+.product-card {
+  /* Positioned so absolutely positioned descendants (e.g. .visually-hidden
+     button text) stay inside the card instead of escaping a scrolling rail
+     and widening the page on mobile. */
+  position: relative;
+  height: 100%;
+}
+
+.product-card__media {
+  position: relative;
+}
+
+.product-card__body {
+  flex: 1;
+  grid-template-rows: auto auto auto auto 1fr;
+}
+
+.product-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-self: end;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.product-card__price {
+  display: grid;
+  line-height: 1.2;
+}
+
+.product-card__price-note {
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+
+.featured-tag {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  width: auto;
+  height: auto;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featured-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime-signal);
+  box-shadow: 0 0 0 3px rgba(199, 243, 107, 0.35);
+}
+
+/* Round icon button */
+.round-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.1rem;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.round-btn:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.round-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+

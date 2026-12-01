@@ -12,12 +12,14 @@ import { initFinder } from './js/finder.js'
 import { initHero } from './js/hero.js'
 import { initCategories } from './js/categories.js'
 import { initStory } from './js/story.js'
+import { initProducts } from './js/products.js'
 
 // Render sections first so placeholders and reveals see their markup.
 initHero()
 initFinder()
 initCategories()
 initStory()
+initProducts()
 
 initPlaceholders()
 initSmoothScroll()
