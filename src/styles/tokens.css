@@ -1,0 +1,38 @@
+:root {
+  /* Palette */
+  --graphite: #0e0f12;
+  --slate: #1a1c21;
+  --slate-2: #24262c;
+  --fog: #e9e6df;
+  --fog-2: #f4f2ed;
+  --brass: #c8a25a;
+  --brass-ink: #765a22; /* brass for text on light backgrounds (AA contrast) */
+  --teal: #3fb8af;
+  --ink: #0e0f12;
+  --muted: #9a9890;
+  --muted-ink: #55534d;
+  --hairline: rgba(233, 230, 223, 0.14);
+  --hairline-ink: rgba(14, 15, 18, 0.16);
+
+  /* Type */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-ui: 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.0625rem, 0.9rem + 0.4vw, 1.25rem);
+  --fs-xl: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem);
+  --fs-2xl: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  --fs-3xl: clamp(2.6rem, 1.5rem + 5vw, 5.75rem);
+
+  /* Space & shape */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+  --radius: 18px;
+  --radius-sm: 10px;
+  --max: 1280px;
+  --header-h: 68px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
