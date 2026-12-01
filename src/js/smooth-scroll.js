@@ -76,4 +76,33 @@ export function scrollToY(y) {
   window.scrollTo({ top: y, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
 }
 
+/** Pauses smooth scrolling and locks the page (modals, menus). */
+export function lockScroll() {
+  lenis?.stop()
+  document.documentElement.classList.add('is-scroll-locked')
+}
+
+export function unlockScroll() {
+  document.documentElement.classList.remove('is-scroll-locked')
+  lenis?.start()
+}
+
+/** Keeps Tab / Shift+Tab cycling inside a container (modal dialogs). */
+export function trapTab(e, container) {
+  if (e.key !== 'Tab') return
+  const items = [...container.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter(
+    (el) => el.offsetParent !== null,
+  )
+  if (!items.length) return
+  const first = items[0]
+  const last = items[items.length - 1]
+  if (e.shiftKey && (document.activeElement === first || !container.contains(document.activeElement))) {
+    e.preventDefault()
+    last.focus()
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault()
+    first.focus()
+  }
+}
+
 export { gsap, ScrollTrigger }

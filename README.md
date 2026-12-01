@@ -23,11 +23,11 @@ The page is being built in stages:
 3. Hero scrollytelling ✅
 4. Categories and brand story ✅
 5. Product collection ✅
-6. Signature product showcase ✅ *(current)*
-7. Gallery, sample reviews, final CTA and footer
+6. Signature product showcase ✅
+7. Gallery, sample reviews, final CTA and footer ✅ *(current)*
 8. Responsive QA and final polish
 
-Sections not built yet appear as clearly labelled placeholder bands, so anchor links and header behaviour can be checked as the page grows.
+All page sections are now in place. The final stage is a full responsive QA pass.
 
 ## Implemented so far
 
@@ -82,6 +82,17 @@ Sections not built yet appear as clearly labelled placeholder bands, so anchor l
 - **Desktop:** a sticky, layered device illustration sits beside the moments. As each moment reaches the centre of the screen, the illustration highlights the display, the camera or the charging pad, with fine annotation lines.
 - **Mobile:** normal scrolling, with the illustration showing all annotations at once, followed by the three moments. Nothing sticks or pins.
 - A "Pairs well with" strip of accessory illustrations (labels only), and a link into the collection.
+
+**Gallery** (`src/js/gallery.js`, `#gallery`)
+- "A closer look at the *details*.": eight images (devices, materials, close-ups, desk and everyday scenes) in a varied editorial grid, 12 columns on desktop and 2 on tablet and mobile.
+- Each image opens an accessible full-screen **lightbox**. It has previous/next buttons, a counter, arrow keys, touch swipe, and Escape or ✕ to close. Focus stays inside it, the page doesn't scroll behind it, and focus returns to the image you were viewing.
+
+**Sample feedback** (`src/js/reviews.js`, `#reviews`)
+- Three **clearly labelled placeholder quotes** on an ice-blue tint, with a visible notice that they're not real reviews. No star ratings, verified badges or surnames, and no auto-advancing slider.
+
+**Closing call to action and footer** (`src/js/closing.js`)
+- A midnight panel, "Your next chapter starts with the right *device*.", with "Explore the collection" and "Back to the top" buttons over a faint orbit illustration.
+- The footer has the NOVA wordmark and tagline, Explore links, category links (which open the collection pre-filtered), contact details clearly marked as demo placeholders, non-linked social placeholders, "© 2026 Nova Mobile — Fictional portfolio concept" and a back-to-top button.
 
 **Device finder** (`src/js/finder.js`, `#finder`)
 - Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
@@ -177,6 +188,7 @@ compass-mobile/
 │   │   ├── hero-stages.js   six hero stages (copy, image paths, alt text, device type)
 │   │   ├── products.js      six sample products, finder preferences, filter categories
 │   │   ├── categories.js    four shop categories
+│   │   ├── gallery.js       eight gallery items (paths, alt text, captions)
 │   │   └── reviews.js       three clearly labelled sample feedback entries
 │   ├── js/
 │   │   ├── smooth-scroll.js Lenis + GSAP ticker, scrollToTarget()
@@ -189,6 +201,9 @@ compass-mobile/
 │   │   ├── story.js         Why Nova brand story
 │   │   ├── products.js      collection rail, filters, detail panel
 │   │   ├── showcase.js      signature product details story
+│   │   ├── gallery.js       editorial gallery and lightbox
+│   │   ├── reviews.js       sample feedback placeholders
+│   │   ├── closing.js       final call to action and footer
 │   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
@@ -204,7 +219,6 @@ compass-mobile/
 └── README.md
 ```
 
-The remaining section modules (`gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 

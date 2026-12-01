@@ -1,6 +1,6 @@
 import { formatSamplePrice } from '../config.js'
 import { getProduct, productCategories, products } from '../data/products.js'
-import { getLenis, gsap, prefersReducedMotion } from './smooth-scroll.js'
+import { gsap, lockScroll, prefersReducedMotion, trapTab, unlockScroll } from './smooth-scroll.js'
 
 const escape = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
@@ -278,14 +278,6 @@ export function initProducts() {
   let opener = null
   let returnFocus = true
 
-  const lock = () => {
-    getLenis()?.stop()
-    document.documentElement.classList.add('is-scroll-locked')
-  }
-  const unlock = () => {
-    document.documentElement.classList.remove('is-scroll-locked')
-    getLenis()?.start()
-  }
 
   function openDialog(id, trigger) {
     const p = getProduct(id)
@@ -293,19 +285,21 @@ export function initProducts() {
     opener = trigger
     returnFocus = true
     dialog.innerHTML = dialogMarkup(p)
-    lock()
+    lockScroll()
     dialog.showModal()
     dialog.querySelector('[data-pd-close]').focus()
   }
 
   function closeDialog({ restore = true } = {}) {
     returnFocus = restore
-    unlock()
+    unlockScroll()
     if (dialog.open) dialog.close()
   }
 
+  dialog.addEventListener('keydown', (e) => trapTab(e, dialog))
+
   dialog.addEventListener('close', () => {
-    unlock()
+    unlockScroll()
     if (returnFocus) opener?.focus({ preventScroll: true })
   })
 

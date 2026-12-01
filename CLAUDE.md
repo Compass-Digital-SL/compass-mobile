@@ -223,13 +223,32 @@ footer
 - **Emphasis:** the dotted electric-blue underline is this section's emphasis treatment.
 - **Accessory strip:** a wrapping grid, not a scroller (5, 3 or 2 columns), with labels only.
 
+## Closing sections decisions (Task 7)
+
+- **Gallery** (`src/data/gallery.js`, `src/js/gallery.js`): 8 items with size hints (feature, tall, wide, square).
+  - Desktop uses a 12-column dense grid (6×4, 3×4, 6×2, 3×2). Tablet and mobile use a 2-column dense grid. The sizes are chosen so there are no gaps at any width; recheck if you add or remove items.
+  - Captions appear on hover or focus. Each button's accessible name includes the caption.
+- **Lightbox:** a native `<dialog>`, full-screen.
+  - Arrow keys and previous/next buttons wrap around. Touch swipe works on the image.
+  - It closes on Escape, ✕ or a click on empty space.
+  - `trapTab()` keeps focus inside, and `lockScroll()`/`unlockScroll()` handle the page.
+  - Focus returns to the thumbnail of the last image viewed.
+- **Shared modal helpers:** `lockScroll`, `unlockScroll` and `trapTab` in `smooth-scroll.js`. The product dialog uses them too.
+- **Reviews** (`src/js/reviews.js`): a static three-quote layout, not a slider. Each quote is labelled "Sample content" with a visible notice. No stars, badges or surnames.
+- **Call to action and footer** (`src/js/closing.js`):
+  - The call to action is a midnight panel inside a light section; its two buttons go to `#products` and `#top`.
+  - The footer reads `config.js`. Contact details are plain text and social profiles are non-link chips, all marked as placeholders.
+  - Footer category links carry `data-filter`.
+  - The footer's back-to-top button reuses the `#top` anchor handling.
+- **Emphasis treatments:** outlined text in the gallery, colour shift in reviews, and an ice-blue word with an electric-blue underline in the call to action.
+
 ## Files
 
 ```
 index.html
 src/main.js               entry: styles, smooth scroll, reveals, placeholders, sections
 src/config.js             brand, tagline, demo contact/social placeholders, currency, HERO_MODE
-src/data/*.js             hero stages, products, categories, reviews (sample content)
+src/data/*.js             hero stages, products, categories, gallery, reviews (sample content)
 src/js/smooth-scroll.js   Lenis + GSAP ticker; scrollToTarget()
 src/js/reveal.js          data-reveal utilities
 src/js/placeholders.js    designed fallbacks for missing images
@@ -241,6 +260,9 @@ src/js/categories.js      category tiles
 src/js/story.js           Why Nova brand story
 src/js/products.js        collection rail, filters, detail dialog
 src/js/showcase.js        signature product details story
+src/js/gallery.js         editorial gallery + lightbox
+src/js/reviews.js         sample feedback (placeholders)
+src/js/closing.js         final CTA panel + footer
 src/styles/tokens.css     design tokens
 src/styles/base.css       reset, typography, links, selection, skip link, focus
 src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders
