@@ -1326,3 +1326,380 @@ html.is-scroll-locked body {
     height: 100%;
   }
 }
+
+/* ======================================================================
+   Categories
+   ====================================================================== */
+.cats-section {
+  background: var(--cloud);
+}
+
+.cats__head {
+  max-width: 46rem;
+}
+
+.cats__title {
+  margin-top: 1.1rem;
+}
+
+.cats__lead {
+  margin-top: 1.1rem;
+  max-width: 34rem;
+}
+
+.cats__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.cat-tile {
+  position: relative;
+  display: grid;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out);
+}
+
+.cat-tile:hover,
+.cat-tile:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Surfaces */
+.cat-tile--midnight {
+  background:
+    radial-gradient(70% 60% at 60% 30%, var(--glow-blue), transparent 70%),
+    var(--midnight);
+}
+
+.cat-tile--cloud {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.cat-tile--ice {
+  background: linear-gradient(150deg, var(--ice-blue), var(--cloud) 85%);
+  color: var(--ink);
+}
+
+.cat-tile--graphite {
+  background:
+    radial-gradient(60% 80% at 15% 50%, rgba(57, 123, 255, 0.22), transparent 70%),
+    var(--graphite);
+}
+
+/* Media */
+.cat-tile__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+}
+
+.cat-tile__media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.cat-tile:hover .cat-tile__media > *,
+.cat-tile:focus-within .cat-tile__media > * {
+  transform: scale(1.03);
+}
+
+.cat-tile--cloud .ph,
+.cat-tile--ice .ph {
+  background: transparent;
+}
+
+/* Body */
+.cat-tile__body {
+  display: grid;
+  align-content: end;
+  gap: 0.35rem;
+  padding: clamp(1.2rem, 1rem + 1vw, 2rem);
+}
+
+.cat-tile__index {
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--slate);
+}
+
+.cat-tile.on-dark .cat-tile__index {
+  color: var(--on-dark-muted);
+}
+
+.cat-tile__name {
+  margin-top: 0.25rem;
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.25rem);
+  line-height: 1.08;
+}
+
+.cat-tile__line {
+  font-weight: 600;
+  color: var(--blue-ink);
+}
+
+.cat-tile.on-dark .cat-tile__line {
+  color: var(--ice-blue);
+}
+
+.cat-tile__desc {
+  max-width: 36ch;
+  font-size: var(--fs-small);
+  color: var(--slate);
+}
+
+.cat-tile.on-dark .cat-tile__desc {
+  color: var(--on-dark-muted);
+}
+
+/* Ice tile: deeper text colours keep AA contrast on the tinted surface */
+.cat-tile--ice .cat-tile__line,
+.cat-tile--ice .cat-tile__link {
+  color: var(--midnight);
+}
+
+.cat-tile--ice .cat-tile__desc,
+.cat-tile--ice .cat-tile__index {
+  color: var(--ink-soft);
+}
+
+.cat-tile__link {
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+/* Mobile: feature tile tall; the others compact and horizontal */
+.cat-tile--feature .cat-tile__media {
+  min-height: 300px;
+}
+
+.cat-tile--stack,
+.cat-tile--side,
+.cat-tile--strip {
+  grid-template-columns: minmax(0, 0.4fr) minmax(0, 0.6fr);
+}
+
+.cat-tile--stack .cat-tile__body,
+.cat-tile--side .cat-tile__body,
+.cat-tile--strip .cat-tile__body {
+  padding: 1.1rem 1.1rem 1.1rem 0.9rem;
+}
+
+.cat-tile--side .cat-tile__media {
+  order: 0;
+}
+
+@media (min-width: 768px) {
+  .cats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .cat-tile--feature,
+  .cat-tile--strip {
+    grid-column: 1 / -1;
+  }
+
+  .cat-tile--feature {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    min-height: 400px;
+  }
+
+  .cat-tile--stack,
+  .cat-tile--side {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 220px auto;
+  }
+
+  .cat-tile--stack .cat-tile__body,
+  .cat-tile--side .cat-tile__body {
+    padding: 1.5rem;
+  }
+
+  .cat-tile--strip {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    min-height: 260px;
+  }
+
+  .cat-tile--strip .cat-tile__body {
+    padding: 2rem;
+    align-content: center;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cats__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: minmax(300px, auto);
+    gap: 1.25rem;
+  }
+
+  .cat-tile--feature {
+    grid-column: 1 / span 7;
+    grid-row: span 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 680px;
+  }
+
+  .cat-tile--feature .cat-tile__body {
+    padding: 2.25rem;
+  }
+
+  .cat-tile--stack {
+    grid-column: 8 / span 5;
+    grid-template-rows: minmax(170px, 1fr) auto;
+  }
+
+  .cat-tile--side {
+    grid-column: 8 / span 5;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: none;
+  }
+
+  .cat-tile--side .cat-tile__media {
+    order: 1;
+  }
+
+  .cat-tile--side .cat-tile__body {
+    align-content: center;
+  }
+
+  .cat-tile--strip {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+    min-height: 280px;
+  }
+
+  .cat-tile--strip .cat-tile__body {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+/* ======================================================================
+   Why Nova — brand story
+   ====================================================================== */
+.story-section {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(50% 60% at 20% 45%, rgba(57, 123, 255, 0.12), transparent 70%),
+    var(--midnight);
+}
+
+.story {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.story__visual {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.story-art {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.story__title {
+  margin-top: 1.1rem;
+}
+
+@media (min-width: 900px) {
+  .story__title {
+    font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem);
+  }
+}
+
+.story__title em {
+  font-style: normal;
+  background-image: linear-gradient(var(--ice-blue), var(--ice-blue));
+  background-repeat: no-repeat;
+  background-size: 100% 0.06em;
+  background-position: 0 94%;
+}
+
+.story__lead {
+  margin-top: 1.25rem;
+  max-width: 34rem;
+}
+
+.story__principles {
+  display: grid;
+  gap: 0;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.principle:last-child {
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.principle__marker {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 1px solid var(--line-dark);
+  border-radius: 14px;
+  background: rgba(185, 216, 255, 0.04);
+}
+
+.principle__name {
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+}
+
+.principle__text {
+  margin-top: 0.25rem;
+  max-width: 40ch;
+  font-size: var(--fs-small);
+  color: var(--on-dark-muted);
+}
+
+.story__cta {
+  margin-top: 2.25rem;
+}
+
+@media (max-width: 599px) {
+  .story__cta {
+    width: 100%;
+  }
+}
+
+@media (min-width: 900px) {
+  .story {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(3rem, 6vw, 6rem);
+  }
+
+  .story__visual {
+    width: 100%;
+    max-width: 640px;
+  }
+}

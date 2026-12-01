@@ -332,9 +332,10 @@
 }
 
 .ph__art {
-  width: min(78%, 360px);
-  height: auto;
-  max-height: 82%;
+  /* Size by height so the drawing always fits short and tall areas alike. */
+  width: auto;
+  height: 82%;
+  max-width: min(78%, 360px);
   overflow: visible;
 }
 

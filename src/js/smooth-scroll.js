@@ -46,22 +46,30 @@ export function getScrollPadding() {
   return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || getHeaderOffset()
 }
 
+/**
+ * Native scroll jumps (keyboard focus moving to an off-screen element, find
+ * in page) can leave Lenis's internal position stale. Re-sync it to the real
+ * position before animating, so targets are measured from where we really are.
+ */
+function syncLenis() {
+  if (lenis && Math.abs(lenis.animatedScroll - window.scrollY) > 1) {
+    lenis.scrollTo(window.scrollY, { immediate: true, force: true })
+  }
+}
+
 /** Scrolls to an element or selector, respecting the fixed header and reduced motion. */
 export function scrollToTarget(target, { offset = getScrollPadding() } = {}) {
   const el = typeof target === 'string' ? document.querySelector(target) : target
   if (!el && target !== 0) return
-  if (lenis) {
-    // Lenis already honours CSS scroll-padding-top; only add any extra offset.
-    lenis.scrollTo(target === 0 ? 0 : el, { offset: -(offset - getScrollPadding()) })
-    return
-  }
-  const top = target === 0 ? 0 : el.getBoundingClientRect().top + window.scrollY - offset
-  window.scrollTo({ top, behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  // Always compute an absolute position from the real scroll position.
+  const top = target === 0 ? 0 : Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset)
+  scrollToY(top)
 }
 
-/** Scrolls to an absolute page position (used by pinned-section controls). */
+/** Scrolls to an absolute page position (anchors and pinned-section controls). */
 export function scrollToY(y) {
   if (lenis) {
+    syncLenis()
     lenis.scrollTo(y, { force: true })
     return
   }

@@ -10,10 +10,14 @@ import { initPlaceholders } from './js/placeholders.js'
 import { initNav } from './js/nav.js'
 import { initFinder } from './js/finder.js'
 import { initHero } from './js/hero.js'
+import { initCategories } from './js/categories.js'
+import { initStory } from './js/story.js'
 
 // Render sections first so placeholders and reveals see their markup.
 initHero()
 initFinder()
+initCategories()
+initStory()
 
 initPlaceholders()
 initSmoothScroll()

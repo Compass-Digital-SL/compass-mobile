@@ -162,7 +162,9 @@ footer
   - Dark sections opt in with `data-header-theme="dark"`.
   - The header samples the section just below its bottom edge.
   - It is transparent only at the very top over a dark section.
-- **Scroll offset:** anchors rely on CSS `scroll-padding-top` (header + 12px). Lenis honours it, so `scrollToTarget()` must not add the header offset again.
+- **Scroll offset:** `scrollToTarget()` computes an absolute position from `window.scrollY` minus CSS `scroll-padding-top` (header + 12px), then calls `scrollToY()`.
+  - `scrollToY()` first re-syncs Lenis if a native jump (for example keyboard focus moving off-screen) left Lenis's internal position stale. Without this, keyboard-activated links overshot by the size of the jump.
+  - Always use these helpers; never call `lenis.scrollTo(element)` directly.
 - **Mobile menu:** it is a sibling of the header, because the header's `backdrop-filter` would trap a fixed child. The toggle doubles as the close button.
 
 ## Hero decisions (Task 3)
@@ -182,6 +184,21 @@ footer
 - **Mobile resize setting:** `ScrollTrigger.config({ ignoreMobileResize: true })` is intentionally not set, because nothing pins on mobile.
 - **Header theme:** found through `main section`, because a pinned section sits inside a `.pin-spacer`.
 
+## Categories and story decisions (Task 4)
+
+- **Category tiles** (`src/js/categories.js`): each tile has its own surface and composition.
+  - Smartphones: midnight feature tile.
+  - Tablets: white, visual on top.
+  - Wearables: ice-blue tint, visual right.
+  - Audio: graphite strip.
+  - Desktop uses a 12-column asymmetric grid (7 columns × 2 rows, then 5 + 5, then a full-width strip). Tablet uses 2 columns. Mobile shows one tall feature tile, then compact horizontal tiles.
+  - On the ice tile, text uses `--midnight` and `--ink-soft`, because blue-ink and slate fail AA on that tint.
+  - Links carry `data-filter="<category>"` for the Task 5 collection filters.
+- **Story** (`src/js/story.js`): the visual is on the left and the copy on the right, mirroring the hero.
+  - The emphasised word gets an ice-blue marker line.
+  - Three principles, each with its own inline-SVG marker.
+  - The SVG composition has four depth layers. Parallax is ±40px × depth, desktop and motion only, created through `gsap.matchMedia()`.
+
 ## Files
 
 ```
@@ -196,6 +213,8 @@ src/js/nav.js             header, anchors, mobile menu
 src/js/finder.js          device finder (demo)
 src/js/hero.js            six-stage hero (immersive + stacked)
 src/js/hero-sequence.js   optional canvas frame sequence
+src/js/categories.js      category tiles
+src/js/story.js           Why Nova brand story
 src/styles/tokens.css     design tokens
 src/styles/base.css       reset, typography, links, selection, skip link, focus
 src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders

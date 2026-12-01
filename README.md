@@ -20,8 +20,8 @@ The page is being built in stages:
 
 1. Foundation and brand system ✅
 2. Navigation and device finder ✅
-3. Hero scrollytelling ✅ *(current)*
-4. Categories and brand story
+3. Hero scrollytelling ✅
+4. Categories and brand story ✅ *(current)*
 5. Product collection
 6. Signature product showcase
 7. Gallery, sample reviews, final CTA and footer
@@ -54,6 +54,17 @@ Sections not built yet appear as clearly labelled placeholder bands, so anchor l
   - `"sequence"` (desktop) draws `public/assets/hero/frames/frame_0001.webp` onwards on a canvas.
 - **Missing images:** any missing hero image shows a designed scene instead: orbit rings, an oversized device drawing for that stage, the stage number and a label. If the frame sequence is missing, it falls back to stills.
 - A small NOVA preloader appears with a thin blue progress line. It hides as soon as the first visual is ready, or after 2 seconds at most. The stage 1 intro then plays without needing a scroll.
+
+**Categories** (`src/js/categories.js`, `#categories`)
+- Four deliberately different editorial tiles: Smartphones, Tablets, Wearables, and Audio & accessories. Each has its own surface (midnight, white, ice-blue tint, graphite) and composition.
+- Desktop uses an asymmetric grid, tablet a balanced 2-column grid, and mobile one tall feature tile followed by compact horizontal tiles.
+- Each tile has a large visual (a designed placeholder until real images exist), a short description and a text link into the collection. Hover and keyboard focus both lift the tile.
+
+**Why Nova brand story** (`src/js/story.js`, `#story`)
+- A midnight section with the headline "Good technology starts with a good *fit*."
+- Three principles: Clarity, Choice and Everyday use, each with its own small marker.
+- One call to action, "Find your fit", leading to the device finder.
+- A large editorial illustration of orbit lines with a phone, a tablet and a watch. Its layers drift with a subtle parallax on desktop only, turned off for reduced motion.
 
 **Device finder** (`src/js/finder.js`, `#finder`)
 - Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
@@ -157,6 +168,8 @@ compass-mobile/
 │   │   ├── nav.js           header, anchor scrolling, mobile menu
 │   │   ├── hero.js          six-stage hero (pinned on desktop, stacked on mobile)
 │   │   ├── hero-sequence.js optional canvas frame sequence for the hero
+│   │   ├── categories.js    category tiles
+│   │   ├── story.js         Why Nova brand story
 │   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
@@ -172,7 +185,7 @@ compass-mobile/
 └── README.md
 ```
 
-The remaining section modules (`categories.js`, `products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
+The remaining section modules (`products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 
