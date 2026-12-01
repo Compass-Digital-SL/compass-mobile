@@ -22,8 +22,8 @@ The page is being built in stages:
 2. Navigation and device finder ✅
 3. Hero scrollytelling ✅
 4. Categories and brand story ✅
-5. Product collection ✅ *(current)*
-6. Signature product showcase
+5. Product collection ✅
+6. Signature product showcase ✅ *(current)*
 7. Gallery, sample reviews, final CTA and footer
 8. Responsive QA and final polish
 
@@ -75,6 +75,13 @@ Sections not built yet appear as clearly labelled placeholder bands, so anchor l
   - Mouse: drag to scroll on desktop.
 - **Explore device** opens an accessible detail panel (a native modal dialog) with sample highlights and a price note. On mobile it's a bottom sheet. There's no cart, checkout or stock information.
 - The category tiles' "Browse …" links open the collection already filtered to that category.
+
+**Signature showcase** (`src/js/showcase.js`, `#showcase`)
+- "The details that matter": an editorial close-up of the sample Nova One Pro on a light background.
+- Three feature moments: "A screen made for focus", "A camera ready for the everyday" and "Power that fits your pace". These are design-story placeholders with no numeric specifications.
+- **Desktop:** a sticky, layered device illustration sits beside the moments. As each moment reaches the centre of the screen, the illustration highlights the display, the camera or the charging pad, with fine annotation lines.
+- **Mobile:** normal scrolling, with the illustration showing all annotations at once, followed by the three moments. Nothing sticks or pins.
+- A "Pairs well with" strip of accessory illustrations (labels only), and a link into the collection.
 
 **Device finder** (`src/js/finder.js`, `#finder`)
 - Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
@@ -181,6 +188,7 @@ compass-mobile/
 │   │   ├── categories.js    category tiles
 │   │   ├── story.js         Why Nova brand story
 │   │   ├── products.js      collection rail, filters, detail panel
+│   │   ├── showcase.js      signature product details story
 │   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
@@ -196,7 +204,7 @@ compass-mobile/
 └── README.md
 ```
 
-The remaining section modules (`showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
+The remaining section modules (`gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 

@@ -211,6 +211,18 @@ footer
 - **Overflow rule:** any element inside a horizontal scroller that contains `position: absolute` descendants (including `.visually-hidden` text) must be `position: relative`. Otherwise those descendants escape the scroller, widen the page, and real phones zoom out. `.product-card` and `.products__rail` are positioned for this reason.
   - Verify widths with real device emulation (`devices['iPhone 13']`), not only a narrow desktop viewport, because `body { overflow-x: clip }` hides the problem on desktop.
 
+## Showcase decisions (Task 6)
+
+- **Structure:** `src/js/showcase.js` features `getProduct('nova-one-pro')` in one layered SVG: front view, back view, charging pad, and three `aria-hidden` annotations.
+- **Desktop (1024px and wider):** the visual is `position: sticky` (top = header + 24px) in a column stretched to the row height. The three moments are about 70svh each.
+  - An `IntersectionObserver` (root margin `-45% 0px -45% 0px`) sets `data-active="screen|camera|power"`.
+  - CSS transitions use only `transform` and `opacity`.
+  - Inactive moments use `--slate` text, not opacity, so contrast stays AA.
+- **Below 1024px:** a static visual with every annotation visible, normal flow, and no observer.
+- **Copy rules:** the copy is a design-story placeholder with **no numeric specifications**. Keep it that way.
+- **Emphasis:** the dotted electric-blue underline is this section's emphasis treatment.
+- **Accessory strip:** a wrapping grid, not a scroller (5, 3 or 2 columns), with labels only.
+
 ## Files
 
 ```
@@ -228,6 +240,7 @@ src/js/hero-sequence.js   optional canvas frame sequence
 src/js/categories.js      category tiles
 src/js/story.js           Why Nova brand story
 src/js/products.js        collection rail, filters, detail dialog
+src/js/showcase.js        signature product details story
 src/styles/tokens.css     design tokens
 src/styles/base.css       reset, typography, links, selection, skip link, focus
 src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders
