@@ -1,0 +1,145 @@
+/* ======================================================================
+   Header (foundation only; full navigation arrives in Task 2)
+   ====================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: var(--header-h);
+  color: var(--on-dark);
+  background: rgba(16, 24, 39, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: inherit;
+}
+
+.logo__mark {
+  width: 30px;
+  height: 30px;
+}
+
+.logo__word {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+/* ======================================================================
+   Section placeholders (built in later tasks)
+   ====================================================================== */
+.section-stub:empty {
+  display: none;
+}
+
+/* ======================================================================
+   TEMPORARY STYLEGUIDE (Task 1 only, removed in Task 2)
+   ====================================================================== */
+.styleguide {
+  padding-top: calc(var(--header-h) + 3rem);
+  padding-bottom: var(--section-y);
+}
+
+.sg-header {
+  display: grid;
+  gap: 1rem;
+  max-width: 760px;
+  margin-bottom: 4rem;
+}
+
+.sg-block {
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.sg-block > h2 {
+  font-size: var(--fs-h3);
+}
+
+.sg-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.sg-swatch {
+  display: grid;
+  gap: 0.5rem;
+  font-size: var(--fs-small);
+}
+
+.sg-swatch__chip {
+  height: 96px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
+.sg-swatch code {
+  color: var(--slate);
+  font-size: 0.75rem;
+}
+
+.sg-type {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.sg-type__row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sg-type__label {
+  font-size: 0.75rem;
+  color: var(--slate);
+}
+
+.sg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sg-dark {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.sg-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+}
+
+.sg-ph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+}
+
+.sg-ph-grid > * {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-md);
+}

@@ -1,0 +1,199 @@
+# CLAUDE.md — Nova Mobile project brief
+
+Source of truth for every task in this repository. Read it before changing any file.
+
+## Project
+
+- **Repository:** `Compass-Digital-SL/compass-mobile`
+- **Project name:** `nova-mobile`
+- **What it is:** a premium, immersive scrollytelling landing-page **preview** for **Nova Mobile**, a fictional contemporary mobile and consumer-technology retailer.
+- **Who made it:** an independent Compass Digital portfolio concept. Never imply that a real business commissioned, approved or owns it.
+- **Scope:** one polished landing page only.
+- **Out of scope:**
+  - SEO work
+  - deployment or hosting config
+  - backend, database or external APIs
+  - cart, checkout or payment
+  - live inventory or stock status
+
+## Brand
+
+Nova Mobile helps people choose devices that fit the way they live, work, create and connect. The concept store carries smartphones, tablets, smartwatches, earbuds, chargers and useful everyday accessories.
+
+**Personality:**
+- Modern, clear, helpful, optimistic and design-conscious.
+- Premium but approachable; never intimidating or overly technical.
+- Product-first visual storytelling, concise useful copy, strong hierarchy and deliberate whitespace.
+
+## Creative direction: "Technology, in your orbit"
+
+- **Feel:** a premium editorial retail experience inspired by devices moving through a person's everyday world. A contemporary technology journal crossed with a high-end product showroom: confident, tactile, minimal and energetic, never a generic electronics template.
+- **Main motif:** oversized device silhouettes and luminous orbital paths, with controlled electric-blue light, soft reflections, precise typography and generous negative space.
+- **Avoid:** neon cyberpunk, excessive gradients, noisy glassmorphism and dashboard-like layouts.
+
+## Palette
+
+All tokens live in `src/styles/tokens.css`. Never hard-code colours in component or section styles; use `var(--token)`.
+
+| Token | Hex | Use |
+|---|---|---|
+| `--midnight` | `#101827` | Main dark surfaces, hero, footer |
+| `--graphite` | `#202B3B` | Secondary dark panels |
+| `--electric-blue` | `#397BFF` | Key accents, active states, focus, large text |
+| `--ice-blue` | `#B9D8FF` | Soft highlights, luminous details |
+| `--cloud` | `#F3F6FA` | Main light background |
+| `--white` | `#FFFFFF` | Cards, high-contrast text |
+| `--slate` | `#657286` | Muted body text on light surfaces |
+| `--line` | `#DCE3EC` | Borders and dividers |
+| `--lime-signal` | `#C7F36B` | Tiny signal accent only, never a second primary |
+
+**Derived accessibility tokens:**
+- `--blue-action` (`#2F6BEB`) fills primary buttons, because white on `#397BFF` is only about 3.9:1, below AA for button-sized text. White on `--blue-action` is about 4.7:1.
+- `--blue-ink` is for electric-blue text on light surfaces.
+
+**Proportions:**
+- Midnight/graphite: about 35% of the page.
+- Cloud/white: about 55%.
+- Electric blue, ice blue and lime: the remaining accents.
+
+Never use electric blue or lime for long body copy on unsuitable backgrounds.
+
+## Typography
+
+- **Headlines:** Space Grotesk 400–700, tight editorial leading.
+- **Body and UI:** Inter 400–700.
+- **Loading:** fonts load from Google Fonts with `preconnect` and `display=swap`.
+
+| Style | Size / setting |
+|---|---|
+| H1 | `clamp(2.75rem, 8vw, 7rem)`, line-height about 0.98 |
+| H2 | `clamp(2rem, 5vw, 4.5rem)` |
+| H3 | `clamp(1.25rem, 2.5vw, 1.75rem)` |
+| Body | `1rem / 1.65` |
+| Eyebrow | `0.72rem`, uppercase, letter-spacing `0.14em`, weight 700 |
+
+**Emphasis:** a headline's key word is written `*word*` in data and rendered as `<em>`. Vary the treatment between sections: italic, thin electric-blue marker line, or colour shift. Don't repeat the same one everywhere.
+
+## Layout and components
+
+| Element | Rule |
+|---|---|
+| Container | `max-width: 1320px`; side padding 32px desktop, 24px tablet, 18px mobile (`--gutter`) |
+| Cards | 20–28px radius; mix open editorial layouts with contained product cards |
+| Buttons | Pill or softly rounded rectangle by context, consistent sizing, min 44×44px target |
+| Primary CTA | `--blue-action` fill, white text, subtle lift on hover |
+| Secondary CTA | Transparent with white outline on dark surfaces, dark outline on light |
+| Focus | Visible 3px outline with offset on every interactive control |
+| Product imagery | Large, crisp, isolated, treated like hero objects; never tiny thumbnails |
+| Breakpoints | Mobile under 768px, tablet 768–1023px, compact laptop 1024–1279px, desktop 1280px+. The mobile menu shows below 900px |
+| Viewport height | Use `100svh` for full-viewport sections |
+
+## Motion
+
+- **Stack:** GSAP 3 + ScrollTrigger, and Lenis smooth scrolling synced to the GSAP ticker (`src/js/smooth-scroll.js`).
+- **Feel:** precise and smooth. Restrained parallax, masked image reveals, gentle object drift, staggered typography.
+- **Performance:** animate `transform` and `opacity` only; no layout-thrashing properties.
+- **Reveals:** use the shared utilities in `src/js/reveal.js`:
+  - `[data-reveal]` takes the values `up`, `fade`, `mask` or `scale`, plus an optional `data-reveal-delay`.
+  - `[data-reveal-group]` staggers its children.
+- **Reduced motion:** respect `prefers-reduced-motion` everywhere.
+  - Disable Lenis, pinning and parallax.
+  - Content must be fully visible without animation.
+- **Motion is decoration:** it is never required to understand content.
+- **Pinning:** pinned sections must not break touch scrolling. Simplify or disable pinning below 900px.
+- **Refresh:** ScrollTrigger refreshes after fonts and images load.
+
+## Content and truthfulness rules
+
+- **Where content lives:**
+  - Business details: `src/config.js`
+  - Products: `src/data/products.js`
+  - Categories: `src/data/categories.js`
+  - Reviews: `src/data/reviews.js`
+  - Hero copy: `src/data/hero-stages.js`
+- **Sample values:** fictional product names and **clearly labelled** sample prices and specs, only where needed to demonstrate the interface. Code comments state that sample values must be replaced before a real launch.
+- **Never invent:**
+  - real addresses, store locations, awards or customer counts
+  - ratings, warranties or prices presented as real
+  - delivery promises, stock availability or testimonials
+  - real contact details or social accounts
+- **Manufacturers:** no implied affiliation with Apple, Samsung, Google or any other. Brand names may appear only as neutral labels (e.g. "iOS"); never imitate official sites or logos.
+- **Reviews:** only clearly labelled sample placeholders. No star ratings, "verified buyer" badges or full surnames.
+- **Images:**
+  - Every image has meaningful `alt` text.
+  - `loading="lazy"` on all images except the first hero visual.
+  - A missing image must show a designed placeholder (`src/js/placeholders.js`), never a broken-image icon or empty black box.
+- **Forms and interactions:** local and demo-only; they never send network requests.
+
+## Responsive requirements
+
+- **Viewports to check:** 360, 375, 390, 768, 1024, 1280 and 1440px wide.
+- **Mobile:**
+  - A deliberate composition, not a compressed desktop page.
+  - Readable content and touch-friendly controls.
+  - Natural vertical scrolling; simplified motion where pinning hurts usability.
+- **Never:**
+  - horizontal page overflow
+  - clipped headings or overlapping content
+  - unreachable controls
+- **Product rails:** support touch swipe without trapping vertical scroll.
+
+## Page structure
+
+```
+header (fixed, ~76px)
+main
+  #hero        six-stage pinned scrollytelling (desktop), lighter sequence on mobile
+  #finder      "Find your next device" demo recommendation module
+  #categories  four editorial category tiles
+  #story       "Why Nova" midnight brand story
+  #products    filterable collection rail (sample data)
+  #showcase    signature product details story (cloud background)
+  #gallery     editorial gallery
+  #reviews     sample feedback (clearly labelled)
+  #cta         closing midnight panel
+footer
+```
+
+## Files
+
+```
+index.html
+src/main.js               entry: styles, smooth scroll, reveals, placeholders, sections
+src/config.js             brand, tagline, demo contact/social placeholders, currency, HERO_MODE
+src/data/*.js             hero stages, products, categories, reviews (sample content)
+src/js/smooth-scroll.js   Lenis + GSAP ticker; scrollToTarget()
+src/js/reveal.js          data-reveal utilities
+src/js/placeholders.js    designed fallbacks for missing images
+src/styles/tokens.css     design tokens
+src/styles/base.css       reset, typography, links, selection, skip link, focus
+src/styles/components.css buttons, containers, eyebrows, chips, product meta, placeholders
+src/styles/sections.css   section layouts
+public/assets/{hero,products,gallery}/  final licensed assets (optional)
+```
+
+## Build plan (task by task, commit after each)
+
+1. Foundation and brand system (`foundation and brand system`)
+2. Navigation and device finder (`navigation and device finder`)
+3. Hero scrollytelling, planned and approved first (`hero scrollytelling`)
+4. Categories and "Why Nova" story (`categories and brand story`)
+5. Product collection and carousel (`product collection`)
+6. Signature showcase (`signature product showcase`)
+7. Gallery, sample reviews, final CTA and footer (`gallery reviews cta footer`)
+8. Responsive QA and final polish (`final responsive QA`)
+
+## Commands
+
+```bash
+npm install
+npm run dev       # local dev server
+npm run build     # production build to dist/
+npm run preview   # serve the build
+```
+
+## Git
+
+- Work on a feature branch and open a Pull Request into `main`.
+- Never push directly to `main`.
+- Never claim deployment.
