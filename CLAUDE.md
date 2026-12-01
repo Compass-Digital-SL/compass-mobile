@@ -155,6 +155,16 @@ main
 footer
 ```
 
+## Navigation decisions (Task 2)
+
+- **Link targets:** Discover → `#finder`, Categories → `#categories`, Devices → `#products`, Why Nova → `#story`, Reviews → `#reviews`.
+- **Header theme:**
+  - Dark sections opt in with `data-header-theme="dark"`.
+  - The header samples the section just below its bottom edge.
+  - It is transparent only at the very top over a dark section.
+- **Scroll offset:** anchors rely on CSS `scroll-padding-top` (header + 12px). Lenis honours it, so `scrollToTarget()` must not add the header offset again.
+- **Mobile menu:** it is a sibling of the header, because the header's `backdrop-filter` would trap a fixed child. The toggle doubles as the close button.
+
 ## Files
 
 ```

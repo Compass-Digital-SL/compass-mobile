@@ -17,7 +17,6 @@ export const products = [
     alt: 'Nova One Pro concept smartphone shown from the back with a triple camera',
     silhouette: 'phone',
     featured: true,
-    matches: ['camera', 'performance'],
   },
   {
     id: 'nova-one',
@@ -29,7 +28,6 @@ export const products = [
     image: './assets/products/nova-one.jpg',
     alt: 'Nova One concept smartphone in a soft ice-blue finish',
     silhouette: 'phone',
-    matches: ['battery', 'value'],
   },
   {
     id: 'nova-fold',
@@ -41,7 +39,6 @@ export const products = [
     image: './assets/products/nova-fold.jpg',
     alt: 'Nova Fold concept phone half open, showing its inner display',
     silhouette: 'fold',
-    matches: ['performance'],
   },
   {
     id: 'nova-tab-air',
@@ -53,7 +50,6 @@ export const products = [
     image: './assets/products/nova-tab-air.jpg',
     alt: 'Nova Tab Air concept tablet standing upright',
     silhouette: 'tablet',
-    matches: ['performance', 'value'],
   },
   {
     id: 'nova-watch',
@@ -65,7 +61,6 @@ export const products = [
     image: './assets/products/nova-watch.jpg',
     alt: 'Nova Watch concept smartwatch with a midnight band',
     silhouette: 'watch',
-    matches: ['battery'],
   },
   {
     id: 'nova-buds',
@@ -77,9 +72,50 @@ export const products = [
     image: './assets/products/nova-buds.jpg',
     alt: 'Nova Buds concept earbuds resting in their open charging case',
     silhouette: 'buds',
-    matches: ['value', 'camera'],
   },
 ]
+
+/**
+ * Device finder preferences (demo only). Each maps to a primary sample
+ * product and alternates from the list above. This is illustrative logic
+ * for the concept, not a personalised matching engine.
+ */
+export const finderPreferences = [
+  {
+    id: 'camera',
+    label: 'Camera',
+    hint: 'Photos, video, ideas',
+    pick: 'nova-one-pro',
+    alternates: ['nova-fold', 'nova-one'],
+    reason: 'A good place to start if you photograph everything: a phone built around its camera system.',
+  },
+  {
+    id: 'battery',
+    label: 'Battery',
+    hint: 'Long days, fewer chargers',
+    pick: 'nova-one',
+    alternates: ['nova-watch', 'nova-tab-air'],
+    reason: 'A compact everyday phone with a focus on lasting from morning to late evening.',
+  },
+  {
+    id: 'performance',
+    label: 'Performance',
+    hint: 'Multitasking and big screens',
+    pick: 'nova-fold',
+    alternates: ['nova-tab-air', 'nova-one-pro'],
+    reason: 'More screen and more room to run apps side by side when one window is not enough.',
+  },
+  {
+    id: 'value',
+    label: 'Everyday value',
+    hint: 'The essentials, done well',
+    pick: 'nova-one',
+    alternates: ['nova-buds', 'nova-tab-air'],
+    reason: 'The essentials, done well, without paying for features you are unlikely to use.',
+  },
+]
+
+export const getProduct = (id) => products.find((p) => p.id === id)
 
 export const productCategories = [
   { id: 'all', label: 'All' },

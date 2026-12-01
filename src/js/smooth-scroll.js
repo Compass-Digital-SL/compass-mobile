@@ -41,12 +41,18 @@ export function getHeaderOffset() {
   return parseFloat(value) || 76
 }
 
+/** The page's CSS `scroll-padding-top` (header height plus breathing room). */
+export function getScrollPadding() {
+  return parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || getHeaderOffset()
+}
+
 /** Scrolls to an element or selector, respecting the fixed header and reduced motion. */
-export function scrollToTarget(target, { offset = getHeaderOffset() } = {}) {
+export function scrollToTarget(target, { offset = getScrollPadding() } = {}) {
   const el = typeof target === 'string' ? document.querySelector(target) : target
   if (!el && target !== 0) return
   if (lenis) {
-    lenis.scrollTo(target === 0 ? 0 : el, { offset: -offset })
+    // Lenis already honours CSS scroll-padding-top; only add any extra offset.
+    lenis.scrollTo(target === 0 ? 0 : el, { offset: -(offset - getScrollPadding()) })
     return
   }
   const top = target === 0 ? 0 : el.getBoundingClientRect().top + window.scrollY - offset

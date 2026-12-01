@@ -18,8 +18,8 @@ The creative direction, **Technology, in your orbit**, uses orbital lines and sc
 
 The page is being built in stages:
 
-1. Foundation and brand system ✅ *(current)*
-2. Navigation and device finder
+1. Foundation and brand system ✅
+2. Navigation and device finder ✅ *(current)*
 3. Hero scrollytelling
 4. Categories and brand story
 5. Product collection
@@ -27,7 +27,26 @@ The page is being built in stages:
 7. Gallery, sample reviews, final CTA and footer
 8. Responsive QA and final polish
 
-The foundation stage includes a **temporary design-system preview** (`#styleguide`) showing the palette, type scale, buttons, chips, a sample product card and the missing-image placeholders. It is removed when the real sections arrive.
+Sections not built yet appear as clearly labelled placeholder bands, so anchor links and header behaviour can be checked as the page grows.
+
+## Implemented so far
+
+**Navigation** (`src/js/nav.js`)
+- Fixed 76px header with the NOVA orbital logo lockup.
+- Transparent over the top of dark sections, dark and blurred over midnight sections, and a light translucent cloud surface over light sections. The theme follows the section the header sits on.
+- Desktop links: Discover, Categories, Devices, Why Nova and Reviews. They scroll smoothly to each section with the header offset, and keyboard focus moves to the section.
+- A thin electric-blue line marks the active section.
+- Desktop only: the header hides on scroll down and returns on scroll up. It never hides while it has keyboard focus.
+- Below 900px: a menu button opens a full-height midnight panel with large links and a "Find your fit" call to action.
+  - It closes on Escape, on choosing a link, or on the button, which turns into a close (✕) button.
+  - It sets `aria-expanded` and `aria-controls`, keeps keyboard focus inside the panel, returns focus to the button on close, and locks background scrolling while open.
+
+**Device finder** (`src/js/finder.js`, `#finder`)
+- Asks one question, "What matters most to you?", with four preference cards: Camera, Battery, Performance and Everyday value. They are toggle buttons that use `aria-pressed`.
+- Picking one shows a clearly labelled **demo suggestion** from the local sample data: one featured sample device and two alternates. The result area announces changes through an `aria-live` region.
+- A "Change preference" button resets the selection.
+- No network requests. A visible note explains that this is sample logic, not a personalised matching engine.
+- Desktop shows an editorial split layout. Mobile stacks it, with a 2×2 grid of large tap targets.
 
 ## Planned experience highlights
 
@@ -114,13 +133,15 @@ compass-mobile/
 ├── src/
 │   ├── data/
 │   │   ├── hero-stages.js   six hero stages (copy, image paths, alt text)
-│   │   ├── products.js      six sample products and filter categories
+│   │   ├── products.js      six sample products, finder preferences, filter categories
 │   │   ├── categories.js    four shop categories
 │   │   └── reviews.js       three clearly labelled sample feedback entries
 │   ├── js/
 │   │   ├── smooth-scroll.js Lenis + GSAP ticker, scrollToTarget()
 │   │   ├── reveal.js        [data-reveal] / [data-reveal-group] utilities
-│   │   └── placeholders.js  designed fallbacks for missing images
+│   │   ├── placeholders.js  designed fallbacks for missing images
+│   │   ├── nav.js           header, anchor scrolling, mobile menu
+│   │   └── finder.js        device finder (demo suggestions)
 │   ├── styles/
 │   │   ├── tokens.css       design tokens
 │   │   ├── base.css         reset, typography, focus, skip link
@@ -135,7 +156,7 @@ compass-mobile/
 └── README.md
 ```
 
-Section modules (`nav.js`, `finder.js`, `hero.js` and the rest) are added in later stages.
+The remaining section modules (`hero.js`, `categories.js`, `products.js`, `showcase.js`, `gallery.js` and `reviews.js`) are added in later stages.
 
 ## Responsive design
 
@@ -175,6 +196,7 @@ Only use assets that are owned, licensed or otherwise approved for the intended 
 
 - Semantic page landmarks and heading hierarchy.
 - Skip-to-content link.
+- Accessible mobile menu: `aria-expanded`, focus kept inside the panel, Escape to close, focus returned to the menu button.
 - Keyboard-accessible navigation and interactive controls.
 - Visible 3px focus states.
 - Descriptive image alt text.
