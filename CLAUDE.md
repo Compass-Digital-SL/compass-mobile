@@ -242,6 +242,17 @@ footer
   - The footer's back-to-top button reuses the `#top` anchor handling.
 - **Emphasis treatments:** outlined text in the gallery, colour shift in reviews, and an ice-blue word with an electric-blue underline in the call to action.
 
+## QA decisions (Task 8)
+
+- **Collection rail:** the region `div.products__rail` scrolls and carries the padding. `ul.products__list` keeps list semantics; `role="region"` on a `<ul>` broke them in axe.
+  - Never put percentage padding on the `max-content` list: it resolves to 0.
+- **Showcase:** inactive annotation *labels* fade to `opacity: 0` (decorative), not to 0.12, which failed contrast.
+- **Hero on short landscape phones** (600–899px wide, at most 500px tall): stage 1 is side by side, so the buttons fit on the first screen.
+- **Collection filters:** the chip row on phones fades at its right edge to show it scrolls.
+- **Category links** use `white-space: nowrap`.
+- **Modals:** the shared helpers `lockScroll`, `unlockScroll` and `trapTab` (`smooth-scroll.js`) are used by both modal dialogs.
+- **Regression checks:** device-emulated widths (`isMobile`) plus axe-core. See the README section "Quality checks".
+
 ## Files
 
 ```

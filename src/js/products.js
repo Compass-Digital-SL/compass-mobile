@@ -107,9 +107,11 @@ export function initProducts() {
         <p class="products__count" aria-live="polite"></p>
       </div>
     </div>
-    <ul class="products__rail" role="region" aria-label="Sample device collection" tabindex="0">
-      ${products.map(cardMarkup).join('')}
-    </ul>
+    <div class="products__rail" role="region" aria-label="Sample device collection, scrollable" tabindex="0">
+      <ul class="products__list" role="list">
+        ${products.map(cardMarkup).join('')}
+      </ul>
+    </div>
     <div class="container products__controls">
       <div class="products__progress" aria-hidden="true"><span class="products__thumb"></span></div>
       <div class="products__buttons">
@@ -137,7 +139,8 @@ export function initProducts() {
   function step() {
     const first = items.find((i) => !i.hidden)
     if (!first) return rail.clientWidth
-    return first.offsetWidth + (parseFloat(getComputedStyle(rail).columnGap) || 0)
+    const list = rail.querySelector('.products__list')
+    return first.offsetWidth + (parseFloat(getComputedStyle(list).columnGap) || 0)
   }
 
   let ticking = false

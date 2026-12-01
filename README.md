@@ -24,10 +24,10 @@ The page is being built in stages:
 4. Categories and brand story ✅
 5. Product collection ✅
 6. Signature product showcase ✅
-7. Gallery, sample reviews, final CTA and footer ✅ *(current)*
-8. Responsive QA and final polish
+7. Gallery, sample reviews, final CTA and footer ✅
+8. Responsive QA and final polish ✅
 
-All page sections are now in place. The final stage is a full responsive QA pass.
+All sections are built and have been through a full responsive and accessibility QA pass (see *Quality checks* below).
 
 ## Implemented so far
 
@@ -232,6 +232,56 @@ It will be checked at these widths:
 - 1280px and 1440px: desktop
 
 Mobile layouts prioritise readable content, touch-friendly controls, natural vertical scrolling, and simplified motion where pinned effects would hurt usability. The page should never need horizontal scrolling.
+
+## Quality checks
+
+The final QA pass was run with Playwright (Chromium) against the local preview, plus axe-core accessibility checks.
+
+**Viewports inspected**
+- 360 × 740, 375 × 667 and 390 × 844 (iPhone 13), all with mobile device emulation.
+- 844 × 390: phone landscape.
+- 768 × 1024: tablet portrait.
+- 1024 × 768: tablet landscape / compact laptop.
+- 1280 × 800 and 1440 × 900: desktop.
+
+**At every viewport**
+- No horizontal overflow, checked in real mobile emulation.
+- No clipped headings, buttons or chips, and no overlapping sections.
+- No interactive targets smaller than 44 × 44px.
+- No broken images. Every image has alt text, and only the first hero visual loads eagerly.
+- Zero axe-core violations, including colour contrast and ARIA.
+- No console errors or warnings.
+- The only outside requests go to Google Fonts.
+
+**Interactions tested**
+- **Header and menu:** the header theme switches over dark and light sections; desktop hide/show on scroll; the active-section line. The mobile menu opens and closes with the button, Escape and a link tap, keeps focus inside, locks scrolling and returns focus.
+- **Links:** every nav, call-to-action and footer anchor lands below the header, by mouse and keyboard.
+- **Device finder:** selection, change and reset, by mouse and keyboard.
+- **Hero:** all six desktop stages; progress segments by click and keyboard; resizing across the breakpoint and back; the stacked mobile layout; reduced motion; and the missing-sequence fallback.
+- **Categories and story:** the parallax, and category links that preselect a collection filter.
+- **Collection:** all filters, previous/next and progress, arrow keys with Home and End, mouse drag, and touch swipe that doesn't trap vertical scrolling. The detail panel opens and closes with Escape, ✕, the backdrop or a link, keeps focus inside, and is a bottom sheet on mobile.
+- **Showcase:** the sticky visual's screen → camera → power states, release before the next section, and touch scrolling through on mobile.
+- **Gallery lightbox:** click and keyboard open, arrows, buttons, wrap-around, touch swipe, focus kept inside and returned, scroll lock, and closing.
+- **Reduced motion:** content stays fully visible, with no pinning or parallax.
+- **Build:** `npm run build` and `npm run preview` both work.
+
+## Remaining placeholder content
+
+Before any real-world launch, replace:
+- **Hero images:** `public/assets/hero/stage-1.jpg` … `stage-6.jpg` (and optional `frames/frame_0001.webp` onwards for sequence mode).
+- **Product and category images:** in `public/assets/products/`. Six products: `nova-one-pro`, `nova-one`, `nova-fold`, `nova-tab-air`, `nova-watch` and `nova-buds` (`.jpg`). Four categories: `category-smartphones`, `-tablets`, `-wearables` and `-audio` (`.jpg`).
+- **Gallery images:** eight files in `public/assets/gallery/` (see `src/data/gallery.js`).
+- **Products:** sample product names, taglines, features and **sample prices** (`src/data/products.js`).
+- **Reviews:** sample feedback quotes (`src/data/reviews.js`).
+- **Contact and social:** placeholders in `src/config.js`.
+- **Showcase copy:** design-story descriptions (`src/js/showcase.js`).
+
+## Known limitations
+
+- Testing used emulated devices in Chromium only. Real iOS Safari, Android Chrome, Firefox and Safari desktop have not been checked, and the feel of touch scrolling and Lenis smooth scrolling should be confirmed on real hardware.
+- The hero's canvas `"sequence"` mode is implemented, and its fallback is tested, but it hasn't been seen with real frame assets because none are supplied.
+- Fonts load from Google Fonts, so a network connection is needed for the final typefaces. System fallbacks are used otherwise.
+- No deployment or hosting is configured. This is a local frontend preview.
 
 ## Preview scope and content notice
 

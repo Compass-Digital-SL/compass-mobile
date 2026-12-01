@@ -1739,20 +1739,30 @@ html.is-scroll-locked body {
   }
 }
 
-/* Rail: aligned with the container on the left, bleeding to the viewport edge on the right */
+/* Rail: aligned with the container on the left, bleeding to the viewport edge on the right.
+   The region <div> scrolls; the <ul> inside keeps list semantics. */
 .products__rail {
   --rail-start: max(var(--gutter), calc((100% - var(--container)) / 2));
   position: relative;
-  display: flex;
-  gap: 1.25rem;
-  margin: 1.5rem 0 0;
+  margin-top: 1.5rem;
+  /* Padding lives on the scroll container: a percentage padding on the
+     max-content list below would resolve to 0. */
   padding: 0.6rem var(--gutter) 1.6rem var(--rail-start);
-  list-style: none;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-inline-start: var(--rail-start);
   scrollbar-width: none;
+}
+
+.products__list {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .products__rail::-webkit-scrollbar {
@@ -2187,6 +2197,19 @@ html.is-scroll-locked body {
 /* Active states (desktop only; without data-active every annotation shows) */
 .sc__visual[data-active] .sc-anno {
   opacity: 0.12;
+}
+
+/* Decorative labels of inactive annotations disappear entirely, so no faint
+   low-contrast text remains; their lines stay as a faint hint. */
+.sc__visual[data-active] .sc-anno text {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+
+.sc__visual[data-active='screen'] .sc-anno--screen text,
+.sc__visual[data-active='camera'] .sc-anno--camera text,
+.sc__visual[data-active='power'] .sc-anno--power text {
+  opacity: 1;
 }
 
 .sc__visual[data-active='screen'] .sc-anno--screen,
@@ -3008,5 +3031,72 @@ html.is-scroll-locked body {
   .footer__grid {
     grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
     gap: 3rem;
+  }
+}
+
+/* ======================================================================
+   Final QA refinements
+   ====================================================================== */
+
+/* Category links never break mid-label (e.g. "Browse wearables →" at 1024px). */
+.cat-tile__link {
+  white-space: nowrap;
+}
+
+/* Phone filter chips scroll sideways: fade the edge to show there is more. */
+@media (max-width: 767px) {
+  .products__filters {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+  }
+}
+
+/* Short landscape phones: stage 1 of the hero sits side by side so the
+   headline and buttons fit on the first screen. */
+@media (min-width: 600px) and (max-width: 899px) and (max-height: 500px) {
+  .hero-chapter.is-first {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    min-height: 100svh;
+    padding: var(--header-h) var(--gutter) 1rem;
+  }
+
+  .hero-chapter.is-first .hero-chapter__visual {
+    height: calc(100svh - var(--header-h) - 1.5rem);
+    min-height: 0;
+    border-radius: var(--radius-md);
+  }
+
+  .hero-chapter.is-first .hero-scene__art {
+    margin-top: 0;
+  }
+
+  .hero-chapter.is-first .hero-scene__num,
+  .hero-chapter.is-first .hero-scene__label {
+    display: none;
+  }
+
+  .hero-chapter.is-first .hero-chapter__copy {
+    margin: 0;
+    padding: 0 0 0 1.5rem;
+    background: none;
+  }
+
+  .hero-chapter.is-first .hero-chapter__title {
+    font-size: clamp(1.75rem, 5.2vw, 2.6rem);
+  }
+
+  .hero-chapter.is-first .hero-chapter__body {
+    margin-top: 0.6rem;
+    font-size: var(--fs-small);
+  }
+
+  .hero__ctas {
+    margin-top: 1rem;
+  }
+
+  .hero__ctas .btn {
+    flex: 0 0 auto;
   }
 }
