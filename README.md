@@ -64,7 +64,7 @@ All sections are built and have been through a full responsive and accessibility
 - A midnight section with the headline "Good technology starts with a good *fit*."
 - Three principles: Clarity, Choice and Everyday use, each with its own small marker.
 - One call to action, "Find your fit", leading to the device finder.
-- A large editorial illustration of orbit lines with a phone, a tablet and a watch. Its layers drift with a subtle parallax on desktop only, turned off for reduced motion.
+- A large editorial image of a phone, a tablet and a watch on orbit lines. It drifts with a subtle parallax on desktop only, turned off for reduced motion.
 
 **Product collection** (`src/js/products.js`, `#products`)
 - Six fictional sample devices with clearly labelled sample prices, plus a "Sample catalogue" notice.
@@ -79,8 +79,8 @@ All sections are built and have been through a full responsive and accessibility
 **Signature showcase** (`src/js/showcase.js`, `#showcase`)
 - "The details that matter": an editorial close-up of the sample Nova One Pro on a light background.
 - Three feature moments: "A screen made for focus", "A camera ready for the everyday" and "Power that fits your pace". These are design-story placeholders with no numeric specifications.
-- **Desktop:** a sticky, layered device illustration sits beside the moments. As each moment reaches the centre of the screen, the illustration highlights the display, the camera or the charging pad, with fine annotation lines.
-- **Mobile:** normal scrolling, with the illustration showing all annotations at once, followed by the three moments. Nothing sticks or pins.
+- **Desktop:** a sticky device image (front, back and charging pad) sits beside the moments. As each moment reaches the centre of the screen, that moment's text is highlighted.
+- **Mobile:** normal scrolling, with the image followed by the three moments. Nothing sticks or pins.
 - A "Pairs well with" strip of accessory illustrations (labels only), and a link into the collection.
 
 **Gallery** (`src/js/gallery.js`, `#gallery`)
@@ -182,7 +182,8 @@ compass-mobile/
 │   └── assets/
 │       ├── hero/          final hero images: stage-1.jpg … stage-6.jpg, optional frames/ (all optional)
 │       ├── products/      final product and category images (optional)
-│       └── gallery/       final gallery images (optional)
+│       ├── gallery/       final gallery images (optional)
+│       └── brand/         Why Nova and showcase images (optional)
 ├── src/
 │   ├── data/
 │   │   ├── hero-stages.js   six hero stages (copy, image paths, alt text, device type)
@@ -268,6 +269,7 @@ The final QA pass was run with Playwright (Chromium) against the local preview, 
 ## Remaining placeholder content
 
 Before any real-world launch, replace:
+- **All images in `public/assets/`:** current files are AI-generated concept renders (Figma AI image generation) of fictional, unbranded devices. Review them and confirm usage rights before launch, or swap in commissioned renders and licensed photography under the same filenames.
 - **Hero images:** `public/assets/hero/stage-1.jpg` … `stage-6.jpg` (and optional `frames/frame_0001.webp` onwards for sequence mode).
 - **Product and category images:** in `public/assets/products/`. Six products: `nova-one-pro`, `nova-one`, `nova-fold`, `nova-tab-air`, `nova-watch` and `nova-buds` (`.jpg`). Four categories: `category-smartphones`, `-tablets`, `-wearables` and `-audio` (`.jpg`).
 - **Gallery images:** eight files in `public/assets/gallery/` (see `src/data/gallery.js`).

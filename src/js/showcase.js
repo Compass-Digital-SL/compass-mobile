@@ -55,83 +55,13 @@ const accessories = [
   },
 ]
 
-/** Layered SVG composition: front and back views, charging ring, annotations. */
+/** Front and back views above a charging pad; placeholder if the file is missing. */
 function visualMarkup(p) {
   return `
-    <svg class="sc-art" viewBox="0 0 600 640" role="img" focusable="false"
-      aria-label="Illustration of the ${escape(p.name)} concept phone from the front and back, resting above a charging pad">
-      <defs>
-        <linearGradient id="sc-front" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style="stop-color: var(--graphite)"/>
-          <stop offset="1" style="stop-color: var(--midnight)"/>
-        </linearGradient>
-        <linearGradient id="sc-back" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style="stop-color: var(--white)"/>
-          <stop offset="1" style="stop-color: var(--ice-blue)"/>
-        </linearGradient>
-        <linearGradient id="sc-screen" x1="0" y1="0" x2="0.5" y2="1">
-          <stop offset="0" style="stop-color: var(--electric-blue)"/>
-          <stop offset="1" style="stop-color: var(--midnight)"/>
-        </linearGradient>
-        <radialGradient id="sc-shadow">
-          <stop offset="0" style="stop-color: var(--midnight); stop-opacity: 0.22"/>
-          <stop offset="1" style="stop-color: var(--midnight); stop-opacity: 0"/>
-        </radialGradient>
-      </defs>
-
-      <g class="sc-orbits" aria-hidden="true">
-        <ellipse cx="300" cy="330" rx="280" ry="96" transform="rotate(-14 300 330)"/>
-        <circle cx="300" cy="330" r="236" class="is-dashed"/>
-      </g>
-
-      <ellipse cx="300" cy="604" rx="190" ry="20" fill="url(#sc-shadow)"/>
-
-      <g class="sc-power">
-        <ellipse cx="300" cy="590" rx="130" ry="17" class="sc-pad"/>
-        <ellipse cx="300" cy="586" rx="96" ry="11" class="sc-ring"/>
-        <circle cx="396" cy="586" r="4" class="sc-signal"/>
-      </g>
-
-      <g class="sc-back">
-        <rect x="292" y="80" width="206" height="440" rx="44" fill="url(#sc-back)" class="sc-edge"/>
-        <rect x="312" y="102" width="112" height="124" rx="32" class="sc-module"/>
-        <g class="sc-lenses">
-          <circle cx="344" cy="134" r="20" class="sc-lens"/>
-          <circle cx="392" cy="134" r="20" class="sc-lens"/>
-          <circle cx="344" cy="190" r="20" class="sc-lens"/>
-          <circle cx="344" cy="134" r="27" class="sc-lens-ring"/>
-          <circle cx="392" cy="134" r="27" class="sc-lens-ring"/>
-          <circle cx="344" cy="190" r="27" class="sc-lens-ring"/>
-          <circle cx="392" cy="190" r="7" class="sc-flash"/>
-        </g>
-      </g>
-
-      <g class="sc-front">
-        <rect x="120" y="120" width="214" height="450" rx="44" fill="url(#sc-front)" class="sc-edge-dark"/>
-        <rect x="130" y="130" width="194" height="430" rx="36" fill="url(#sc-screen)"/>
-        <rect x="130" y="130" width="194" height="430" rx="36" class="sc-screen-glow"/>
-        <rect x="200" y="144" width="54" height="14" rx="7" class="sc-island"/>
-        <rect x="160" y="420" width="134" height="8" rx="4" class="sc-ui"/>
-        <rect x="180" y="440" width="94" height="6" rx="3" class="sc-ui is-faint"/>
-        <path d="M146 150 L250 150 L160 470 L146 470 Z" class="sc-sheen"/>
-      </g>
-
-      <g class="sc-anno sc-anno--screen" aria-hidden="true">
-        <path d="M220 300 L120 300 L70 250"/>
-        <circle cx="220" cy="300" r="5"/>
-        <text x="40" y="236">Display</text>
-      </g>
-      <g class="sc-anno sc-anno--camera" aria-hidden="true">
-        <path d="M392 134 L470 60 L560 60"/>
-        <circle cx="392" cy="134" r="5"/>
-        <text x="482" y="48">Camera</text>
-      </g>
-      <g class="sc-anno sc-anno--power" aria-hidden="true">
-        <path d="M396 586 L470 630 L572 630"/>
-        <circle cx="396" cy="586" r="5"/>
-        <text x="486" y="618">Power</text>
-      </g>
-    </svg>`
+    <img class="sc-art" src="./assets/brand/showcase-${escape(p.id)}.jpg"
+      alt="The ${escape(p.name)} concept phone from the front and back, resting above a charging pad"
+      loading="lazy" decoding="async"
+      data-ph="${escape(p.silhouette)}" data-ph-tone="cloud" data-ph-label="${escape(p.name)} · image placeholder" />`
 }
 
 /** "#showcase": the signature product details story. */
